@@ -21,22 +21,26 @@ def serialize(obj):
 def save_json(path,obj):
     tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(serialize(obj),indent=2,ensure_ascii=False)+'\n',encoding='utf-8');tmp.replace(path)
 
-def build(brief,docs,run_dir,cfg,auto=True,checkpoint=False,llm=None,backend='Ollama'):
+def build(brief,docs,run_dir,cfg,auto=True,checkpoint=False,llm=None,backend='Ollama',progress=None):
     path=Path(run_dir).resolve(); source=Path(docs).resolve()
     if path.is_relative_to(source):raise ValueError('Run directory must be outside the input document folder to prevent artifact/evaluation leakage.')
     path.mkdir(parents=True,exist_ok=False)
     llm=llm or LLM(cfg,path/'llm_calls.jsonl'); req=None;agent=None;cases=[];results=[];history=[];diagnostics=[];state=RunState();stop='Build did not reach evaluation.'
+    def emit(stage, fraction, detail):
+        if progress is not None: progress(stage, fraction, detail)
     def save(name,obj):save_json(path/name,obj)
     def log(hist):
         save('iteration_history.json',hist);(path/'iteration_log.md').write_text(log_text(hist),encoding='utf-8')
     save('config_used.json',cfg);save('state.json',state);(path/'brief.txt').write_text(brief,encoding='utf-8')
     try:
+        emit("Documents", 0.02, "Loading and snapshotting documents")
         corpus=Corpus(docs,cfg.max_document_chars)
         # Snapshot loaded documents for portable, reproducible agent definitions. Never index run outputs.
         snapshot=path/'documents';snapshot.mkdir()
         for d in corpus.documents:
             target=snapshot/d.name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(corpus.path/d.name,target)
         original_warnings=corpus.warnings; corpus=Corpus(snapshot,cfg.max_document_chars);corpus.warnings=original_warnings+corpus.warnings
+        emit('Intake', 0.08, 'Extracting structured requirements')
         print('[1/9] Intake',flush=True);req=intake(brief,corpus,llm,auto);save('requirements.json',req)
         if checkpoint and not auto:
             print('Edit requirements.json if needed; enter to approve or type abort.'); reply=input().strip().lower()
@@ -44,17 +48,20 @@ def build(brief,docs,run_dir,cfg,auto=True,checkpoint=False,llm=None,backend='Ol
             from .schemas import Requirements
             req=Requirements.model_validate_json((path/'requirements.json').read_text(encoding='utf-8'))
             req.documents=corpus.documents;req.brief=brief
+        emit('Groundability', 0.18, 'Checking document coverage against requested topics')
         print('[2/9] Groundability',flush=True);idx=Index(corpus,llm,Chunking());req=guard(req,idx,llm);save('requirements.json',req)
         (path/'coverage.md').write_text('| Topic | Status | Retrieval | Explanation |\n|---|---|---:|---|\n'+'\n'.join(f'| {c.topic.replace("|","/")} | {c.status} | {c.retrieval_score:.3f} | {c.reason.replace("|","/").replace(chr(10)," ")} |' for c in req.coverage)+'\n',encoding='utf-8')
         if req.halted:state=RunState(status='halted',reason='Mostly ungroundable brief. See coverage.md and requirements.json.');stop=state.reason
         else:
+            emit('Agent generator', 0.30, 'Generating prompt, retrieval settings and tools')
             print('[3/9] Agent generator',flush=True);initial=generate(req,corpus,llm,'documents');save('agent_v0.json',initial);save('requirements.json',req)
-            print('[4/9] Eval generation',flush=True);cases,complete=generate_eval(req,corpus,idx,llm,diagnostics,lambda items:save('evalset.json',items));save('evalset.json',cases)
+            emit('Eval generation', 0.40, 'Generating and validating document-derived test cases')
+            print('[4/9] Eval generation',flush=True);cases,complete=generate_eval(req,corpus,idx,llm,diagnostics,lambda items:(save('evalset.json',items),emit('Eval generation',0.40+0.14*min(1,len(items)/cfg.eval_count),f'{len(items)} validated cases collected')));save('evalset.json',cases)
             if not complete or len(cases)<20:
                 state=RunState(status='incomplete',reason='Insufficient validated eval cases or missing required case types; agent is not certified.');stop=state.reason
             else:
                 print('[5–7/9] Runner, judge, optimization (max 3 rounds)',flush=True)
-                selected,results,history,stop=optimize(initial,cases,corpus,llm,save,log)
+                selected,results,history,stop=optimize(initial,cases,corpus,llm,save,log,progress=emit)
                 if results and len(results)==len(cases):
                     agent=selected;save('agent_final.json',agent);save('results_final.json',results)
                     state=RunState(status='complete',reason='Agent selected on complete generated evaluation; see scorecard for limitations.',selected_version=agent.version)
@@ -74,8 +81,10 @@ def build(brief,docs,run_dir,cfg,auto=True,checkpoint=False,llm=None,backend='Ol
             from .schemas import CaseResult
             i=int(f.stem.removeprefix('results_iter'));round_results[i]=[CaseResult.model_validate(x) for x in json.loads(f.read_text(encoding='utf-8'))]
         if not history and (path/'iteration_history.json').exists():history=json.loads((path/'iteration_history.json').read_text(encoding='utf-8'))
+        emit('Report', 0.96, 'Writing scorecard, limitations and final artifacts')
         write_report(path,req,agent,cases,results,history,round_results,llm.stats(),state,stop,diagnostics,cfg,backend)
         print(f'[8–9/9] {state.status}: {path / "report.md"}',flush=True)
+    emit(state.status.title(), 1.0, state.reason)
     return state
 
 def regression(agent_file,eval_file,docs,cfg,out):

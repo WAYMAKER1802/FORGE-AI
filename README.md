@@ -76,7 +76,23 @@ streamlit run app.py
 python -m forgeai.cli regression --agent runs/review/agent_final.json --evalset runs/review/evalset.json --docs ./updated_docs --out runs/regression_1
 ```
 
-UI is for trusted local users only. Regression identifies stale gold facts separately. `python -m tests.run_fixture_demos` reproduces test-only artifacts (remove or rename the existing fixture run folders first). The fixture backend is isolated in tests, unavailable from the production CLI.
+The Streamlit interface uses the light palette in `.streamlit/config.toml`. Run it from the repo root with Streamlit 1.52+ (installed by `requirements-dev.txt`). Sidebar pages:
+- **Build:** enter a brief, upload a directory or files (or use a local path), then run with automatic clarifications. Progress reflects actual stages and judged-case counts, not a time estimate. Documents are snapshotted into the run before temporary uploads are removed.
+- **Results:** select any persisted run, including halted or incomplete runs, to inspect requirements, coverage, scores, patch/rollback details and the honest report. Fixture scores are explicitly marked.
+- **Chat:** select a completed run, enter any local agent JSON path, or upload an agent JSON with its document folder. Displays answers, citations and refusal flags. Chat history is displayed locally; each question is evaluated independently by the agent.
+
+UI is for trusted local users only. Streamlit browser interaction has not been verified in the restricted development environment. Regression identifies stale gold facts separately. `python -m tests.run_fixture_demos` reproduces test-only artifacts (remove or rename the existing fixture run folders first). The fixture backend is isolated in tests, unavailable from the production CLI.
+
+### Additional demo inputs
+
+The revised `demos/hr/brief.txt` intentionally requests topics that may be absent from the unchanged HR policies. The original fixture briefs are saved separately as `fixture_brief.txt` for reproducibility. The supplier variant uses a synthetic supplier-ID mapping (BMS-01 → SUP-01; HTP-02 split by SKU into SUP-03 and SUP-05), removes stock data and deliberately conflicts on HT-201 lead time. Its synthesis prompt is `prompts/synth_procurement_suppliers.md`, not the unrelated HR synthesis file. Its Markdown, PDF and generation scripts are in `demos/procurement_suppliers/`. Neither variant nor trap has measured live results yet.
+
+```sh
+python -m forgeai.cli build --brief-file demos/procurement_suppliers/brief.txt --docs demos/procurement_suppliers/documents --auto --run-name supplier_live
+python -m forgeai.cli build --brief-file demos/trap/brief.txt --docs demos/hr/documents --auto --run-name trap_live
+```
+
+The trap should halt if the documents cannot answer its requested topics; a model connection error is not a successful trap test.
 
 ## Known limitations
 

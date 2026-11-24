@@ -64,21 +64,29 @@ def patch(agent,results,llm,version):
     diff='\n'.join(difflib.unified_diff(agent.model_dump_json(indent=2).splitlines(),candidate.model_dump_json(indent=2).splitlines(),fromfile=f'v{agent.version}',tofile=f'v{version}',lineterm=''))
     return candidate,reasons,target_ids,diff
 
-def optimize(initial,cases,corpus,llm,save,log):
+def optimize(initial,cases,corpus,llm,save,log,progress=None):
     best=initial; best_results=[]; history=[]; index_cache={}; stop='Maximum evaluation rounds reached.'
+    def emit(stage,fraction,detail):
+        if progress is not None: progress(stage,fraction,detail)
+    def case_progress(i,results):
+        save(f'results_iter{i}.json',results)
+        emit('Evaluate & judge',0.55+0.39*(i+len(results)/max(1,len(cases)))/llm.config.max_iterations,
+             f'Round {i+1}/{llm.config.max_iterations}: {len(results)}/{len(cases)} cases judged')
     # max_iterations counts all evaluation rounds including baseline; <= 3 total.
     for i in range(llm.config.max_iterations):
         if i==0: candidate=initial; reasons=['Baseline']; targets={}; diff=''
         else:
+            emit('Optimize',0.55+0.39*i/llm.config.max_iterations,f'Preparing targeted patch for round {i+1}')
             try:candidate,reasons,targets,diff=patch(best,best_results,llm,i)
             except BudgetExceeded as e:stop=str(e);break
             if candidate.model_dump(exclude={'version'})==best.model_dump(exclude={'version'}):stop='No further targeted changes available.';break
+        emit('Evaluate & judge',0.55+0.39*i/llm.config.max_iterations,f'Round {i+1}: preparing retrieval index')
         save(f'agent_v{i}.json',candidate)
         before=score(best_results) if i else None
         try:
             key=candidate.chunking.model_dump_json()
             if key not in index_cache:index_cache[key]=Index(corpus,llm,candidate.chunking)
-            results,error=evaluate(candidate,cases,corpus,llm,index_cache[key],lambda r:save(f'results_iter{i}.json',r))
+            results,error=evaluate(candidate,cases,corpus,llm,index_cache[key],lambda r:case_progress(i,r))
         except BudgetExceeded as e:results=[];error=str(e)
         save(f'results_iter{i}.json',results)
         complete=len(results)==len(cases) and not error

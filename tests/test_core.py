@@ -79,7 +79,7 @@ def test_invalid_config():
 @pytest.mark.parametrize('domain',['hr','procurement'])
 def test_end_to_end_fixture(tmp_path,domain):
     root=Path(__file__).resolve().parents[1];cfg=load_config().model_copy(update={'max_eval_batches':35,'max_tokens':600000});out=tmp_path/'run'
-    llm=LLM(cfg,session=FixtureSession(domain,fail_first=True));state=build((root/'demos'/domain/'brief.txt').read_text(),root/'demos'/domain/'documents',out,cfg,llm=llm,backend='SCRIPTED TEST FIXTURE')
+    llm=LLM(cfg,session=FixtureSession(domain,fail_first=True));state=build((root/'demos'/domain/'fixture_brief.txt').read_text(),root/'demos'/domain/'documents',out,cfg,llm=llm,backend='SCRIPTED TEST FIXTURE')
     assert state.status=='complete';a=Agent.model_validate_json((out/'agent_final.json').read_text());expected=set() if domain=='hr' else {'csv_lookup','calculator'}
     assert {t.name for t in a.tools}==expected
     cases=json.loads((out/'evalset.json').read_text());assert len(cases)>=20 and len({c['case_type'] for c in cases})==5
