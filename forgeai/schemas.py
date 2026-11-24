@@ -19,7 +19,7 @@ class Config(Schema):
     max_seconds: float = Field(7200, gt=0)
     max_iterations: int = Field(3, ge=1, le=3)
     eval_count: int = Field(24, ge=20, le=100)
-    max_eval_batches: int = Field(18, ge=1, le=100)
+    max_eval_batches: int = Field(32, ge=1, le=100)
     max_document_chars: int = Field(2000000, ge=1000)
 
 class DocumentInfo(Schema):

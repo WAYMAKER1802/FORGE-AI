@@ -1,5 +1,28 @@
-........................                                                 [100%]
-24 passed in 0.86s
+ForgeAI audit test results — observed execution only
+Python: 3.13.5 (meets 3.11+).
+Global environment: 55 passed in 0.90s
+.venv: 55 passed in 1.12s
 
-UI: Python syntax checked; upload safety and progress callbacks tested.
-Streamlit browser and live Ollama execution unavailable in this environment.
+DEPENDENCIES AND SERVICE
+Created .venv. Package installation was attempted for both requirements files; network/package downloads were unavailable. Existing site-packages were reused via a local .pth for testing. rank-bm25 and Streamlit were unavailable. Retrieval tests used the existing in-tree BM25 fallback. A clean dependency install and Python 3.11 specifically were not verified.
+Ollama binary not found; localhost:11434 refused connections; ollama.com DNS failed. No models could be pulled or verified. See audit/environment.log and audit/dependency_install.log.
+
+SCRIPTED FIXTURE INTEGRATION ONLY — NOT MODEL QUALITY
+hr: 24 validated cases, types={'answerable': 11, 'near_miss': 3, 'multi_doc': 3, 'ambiguous': 3, 'out_of_scope': 4}, tools=[]; baseline 23/24, selected 24/24; accepted versions [0, 1]. Baseline failure categories: {'wrong_refusal': 1}.
+procurement: 24 validated cases, types={'multi_doc': 3, 'near_miss': 3, 'ambiguous': 3, 'answerable': 11, 'out_of_scope': 4}, tools=['csv_lookup', 'calculator']; baseline 23/24, selected 24/24; accepted versions [0, 1]. Baseline failure categories: {'wrong_refusal': 1}.
+Fixture responses are scripted and the first answer is intentionally failed. These counts verify orchestration, not intelligence. The fixture uses original fixture_brief.txt, not the revised HR brief.
+Scripted trap unit test: exit 2, status halted, no agent_final.json.
+Regression tests verify calculator output numbers (including float/integer representations), invented numbers and error outputs, tool propagation, natural-language and corpus-field tool authorization, negation, generator omissions, quote normalization, related pairs, ambiguity refusal direction, rollback fallback, baseline plus three patches, and prior integration/UI helper tests.
+
+REAL OLLAMA CLI ATTEMPTS (no substituted transport)
+hr: exit 2; status=incomplete; intake: all 4 attempts failed; 4 failed calls out of 4; 13171 estimated budget tokens (not model-generated tokens); elapsed 0.091 s; 0 validated cases; no final agent or score.
+procurement: exit 2; status=incomplete; intake: all 4 attempts failed; 4 failed calls out of 4; 14111 estimated budget tokens (not model-generated tokens); elapsed 0.084 s; 0 validated cases; no final agent or score.
+trap: exit 2; status=incomplete; intake: all 4 attempts failed; 4 failed calls out of 4; 12983 estimated budget tokens (not model-generated tokens); elapsed 0.071 s; 0 validated cases; no final agent or score.
+Both live runner commands exited 2 because agent_final.json was not produced. Trap did not reach groundability; status incomplete is NOT a successful halt.
+Preflight verifier also exited 2 due to refused connection.
+No live judge accuracy, latency, unseen-brief success or model token usage is measured.
+
+REPRODUCE ON A CONNECTED MACHINE
+Install requirements, pull configured models, start Ollama, run python -m pytest -q, then python scripts/verify_live.py --archive-incomplete. Inspect each live report and audit/live_verify_*/summary.json.
+Stretch goals (prompt tournament and human baseline) intentionally deferred pending live verification.
+UI browser verification still outstanding.

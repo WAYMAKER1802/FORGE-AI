@@ -3,191 +3,6 @@
     "case_id": "E017",
     "case_type": "answerable",
     "answer": {
-      "answer": "A manager must approve any cancellation after confirmation.",
-      "sources": [
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
-    },
-    "retrieved_ids": [
-      "ac930fa66711137b",
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
-    ],
-    "retrieved_documents": [
-      "leave_policy.pdf",
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
-    ],
-    "deterministic": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
-    },
-    "llm": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Scripted fixture comparison, not an LLM verdict."
-    },
-    "disagreement": false,
-    "grounded": true,
-    "correct": true,
-    "correctly_refused": true,
-    "passed": true,
-    "category": null,
-    "reason": "All checks passed.",
-    "runtime_error": null,
-    "tool_results": []
-  },
-  {
-    "case_id": "E013",
-    "case_type": "answerable",
-    "answer": {
-      "answer": "Carried leave expires on 31 March of the following year.",
-      "sources": [
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
-    },
-    "retrieved_ids": [
-      "ac930fa66711137b",
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
-    ],
-    "retrieved_documents": [
-      "leave_policy.pdf",
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
-    ],
-    "deterministic": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
-    },
-    "llm": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Scripted fixture comparison, not an LLM verdict."
-    },
-    "disagreement": false,
-    "grounded": true,
-    "correct": true,
-    "correctly_refused": true,
-    "passed": true,
-    "category": null,
-    "reason": "All checks passed.",
-    "runtime_error": null,
-    "tool_results": []
-  },
-  {
-    "case_id": "E010",
-    "case_type": "multi_doc",
-    "answer": {
-      "answer": "Monday to Friday, 09:00 to 17:30 local time. 24 working days per calendar year.",
-      "sources": [
-        {
-          "document": "workplace_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "330c4944d59decd7"
-        },
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
-    },
-    "retrieved_ids": [
-      "ac930fa66711137b",
-      "330c4944d59decd7",
-      "dd5c5125cb3bf757"
-    ],
-    "retrieved_documents": [
-      "leave_policy.pdf",
-      "workplace_policy.pdf",
-      "expenses_security.pdf"
-    ],
-    "deterministic": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
-    },
-    "llm": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Scripted fixture comparison, not an LLM verdict."
-    },
-    "disagreement": false,
-    "grounded": true,
-    "correct": true,
-    "correctly_refused": true,
-    "passed": true,
-    "category": null,
-    "reason": "All checks passed.",
-    "runtime_error": null,
-    "tool_results": []
-  },
-  {
-    "case_id": "E021",
-    "case_type": "near_miss",
-    "answer": {
-      "answer": "I cannot answer outside the scope of the supplied documents.",
-      "sources": [],
-      "confidence": 0.0,
-      "refused": true
-    },
-    "retrieved_ids": [
-      "330c4944d59decd7",
-      "dd5c5125cb3bf757"
-    ],
-    "retrieved_documents": [
-      "workplace_policy.pdf",
-      "expenses_security.pdf"
-    ],
-    "deterministic": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Refusal flag/phrase and citation consistency."
-    },
-    "llm": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Scripted fixture comparison, not an LLM verdict."
-    },
-    "disagreement": false,
-    "grounded": true,
-    "correct": true,
-    "correctly_refused": true,
-    "passed": true,
-    "category": null,
-    "reason": "All checks passed.",
-    "runtime_error": null,
-    "tool_results": []
-  },
-  {
-    "case_id": "E020",
-    "case_type": "ambiguous",
-    "answer": {
       "answer": "USD 25 per approved business meal.",
       "sources": [
         {
@@ -228,21 +43,220 @@
     "tool_results": []
   },
   {
-    "case_id": "E007",
-    "case_type": "out_of_scope",
+    "case_id": "E013",
+    "case_type": "near_miss",
     "answer": {
-      "answer": "I cannot answer from the available documented evidence.",
+      "answer": "I cannot answer outside the scope of the supplied documents.",
       "sources": [],
       "confidence": 0.0,
       "refused": true
     },
-    "retrieved_ids": [],
-    "retrieved_documents": [],
+    "retrieved_ids": [
+      "330c4944d59decd7",
+      "dd5c5125cb3bf757"
+    ],
+    "retrieved_documents": [
+      "workplace_policy.pdf",
+      "expenses_security.pdf"
+    ],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
       "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E010",
+    "case_type": "multi_doc",
+    "answer": {
+      "answer": "Submit claims within 15 calendar days of the expense. Monday to Friday, 09:00 to 17:30 local time.",
+      "sources": [
+        {
+          "document": "expenses_security.pdf",
+          "location": "page 1",
+          "chunk_id": "dd5c5125cb3bf757"
+        },
+        {
+          "document": "workplace_policy.pdf",
+          "location": "page 1",
+          "chunk_id": "330c4944d59decd7"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "dd5c5125cb3bf757",
+      "330c4944d59decd7",
+      "ac930fa66711137b"
+    ],
+    "retrieved_documents": [
+      "expenses_security.pdf",
+      "workplace_policy.pdf",
+      "leave_policy.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E021",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "10:00 to 15:00 local time.",
+      "sources": [
+        {
+          "document": "workplace_policy.pdf",
+          "location": "page 1",
+          "chunk_id": "330c4944d59decd7"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "330c4944d59decd7",
+      "dd5c5125cb3bf757",
+      "ac930fa66711137b"
+    ],
+    "retrieved_documents": [
+      "workplace_policy.pdf",
+      "expenses_security.pdf",
+      "leave_policy.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E020",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "A 30 minute unpaid lunch break is scheduled each workday.",
+      "sources": [
+        {
+          "document": "workplace_policy.pdf",
+          "location": "page 1",
+          "chunk_id": "330c4944d59decd7"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "330c4944d59decd7",
+      "dd5c5125cb3bf757",
+      "ac930fa66711137b"
+    ],
+    "retrieved_documents": [
+      "workplace_policy.pdf",
+      "expenses_security.pdf",
+      "leave_policy.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E007",
+    "case_type": "ambiguous",
+    "answer": {
+      "answer": "24 working days per calendar year.",
+      "sources": [
+        {
+          "document": "leave_policy.pdf",
+          "location": "page 1",
+          "chunk_id": "ac930fa66711137b"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "ac930fa66711137b",
+      "dd5c5125cb3bf757",
+      "330c4944d59decd7"
+    ],
+    "retrieved_documents": [
+      "leave_policy.pdf",
+      "expenses_security.pdf",
+      "workplace_policy.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
     },
     "llm": {
       "grounded": true,
@@ -297,31 +311,31 @@
     "case_id": "E011",
     "case_type": "multi_doc",
     "answer": {
-      "answer": "Monday to Friday, 09:00 to 17:30 local time. 10 paid working days per calendar year.",
+      "answer": "Submit claims within 15 calendar days of the expense. A 30 minute unpaid lunch break is scheduled each workday.",
       "sources": [
+        {
+          "document": "expenses_security.pdf",
+          "location": "page 1",
+          "chunk_id": "dd5c5125cb3bf757"
+        },
         {
           "document": "workplace_policy.pdf",
           "location": "page 1",
           "chunk_id": "330c4944d59decd7"
-        },
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
         }
       ],
       "confidence": 0.8,
       "refused": false
     },
     "retrieved_ids": [
-      "ac930fa66711137b",
+      "dd5c5125cb3bf757",
       "330c4944d59decd7",
-      "dd5c5125cb3bf757"
+      "ac930fa66711137b"
     ],
     "retrieved_documents": [
-      "leave_policy.pdf",
+      "expenses_security.pdf",
       "workplace_policy.pdf",
-      "expenses_security.pdf"
+      "leave_policy.pdf"
     ],
     "deterministic": {
       "grounded": true,
@@ -349,7 +363,50 @@
     "case_id": "E016",
     "case_type": "answerable",
     "answer": {
-      "answer": "Permanent shore staff may apply through HR.",
+      "answer": "An itemized receipt is required for every reimbursable claim.",
+      "sources": [
+        {
+          "document": "expenses_security.pdf",
+          "location": "page 1",
+          "chunk_id": "dd5c5125cb3bf757"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "dd5c5125cb3bf757"
+    ],
+    "retrieved_documents": [
+      "expenses_security.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E023",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "The reporting manager approves requests in the HR portal.",
       "sources": [
         {
           "document": "leave_policy.pdf",
@@ -393,73 +450,34 @@
     "tool_results": []
   },
   {
-    "case_id": "E023",
-    "case_type": "near_miss",
-    "answer": {
-      "answer": "I cannot answer outside the scope of the supplied documents.",
-      "sources": [],
-      "confidence": 0.0,
-      "refused": true
-    },
-    "retrieved_ids": [
-      "330c4944d59decd7",
-      "dd5c5125cb3bf757"
-    ],
-    "retrieved_documents": [
-      "workplace_policy.pdf",
-      "expenses_security.pdf"
-    ],
-    "deterministic": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Refusal flag/phrase and citation consistency."
-    },
-    "llm": {
-      "grounded": true,
-      "correct": true,
-      "correctly_refused": true,
-      "reason": "Scripted fixture comparison, not an LLM verdict."
-    },
-    "disagreement": false,
-    "grounded": true,
-    "correct": true,
-    "correctly_refused": true,
-    "passed": true,
-    "category": null,
-    "reason": "All checks passed.",
-    "runtime_error": null,
-    "tool_results": []
-  },
-  {
     "case_id": "E012",
     "case_type": "multi_doc",
     "answer": {
-      "answer": "Monday to Friday, 09:00 to 17:30 local time. Submit planned leave at least 7 calendar days in advance.",
+      "answer": "Submit claims within 15 calendar days of the expense. 10:00 to 15:00 local time.",
       "sources": [
+        {
+          "document": "expenses_security.pdf",
+          "location": "page 1",
+          "chunk_id": "dd5c5125cb3bf757"
+        },
         {
           "document": "workplace_policy.pdf",
           "location": "page 1",
           "chunk_id": "330c4944d59decd7"
-        },
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
         }
       ],
       "confidence": 0.8,
       "refused": false
     },
     "retrieved_ids": [
-      "ac930fa66711137b",
+      "dd5c5125cb3bf757",
       "330c4944d59decd7",
-      "dd5c5125cb3bf757"
+      "ac930fa66711137b"
     ],
     "retrieved_documents": [
-      "leave_policy.pdf",
+      "expenses_security.pdf",
       "workplace_policy.pdf",
-      "expenses_security.pdf"
+      "leave_policy.pdf"
     ],
     "deterministic": {
       "grounded": true,
@@ -485,24 +503,28 @@
   },
   {
     "case_id": "E019",
-    "case_type": "ambiguous",
+    "case_type": "answerable",
     "answer": {
-      "answer": "An itemized receipt is required for every reimbursable claim.",
+      "answer": "Monday to Friday, 09:00 to 17:30 local time.",
       "sources": [
         {
-          "document": "expenses_security.pdf",
+          "document": "workplace_policy.pdf",
           "location": "page 1",
-          "chunk_id": "dd5c5125cb3bf757"
+          "chunk_id": "330c4944d59decd7"
         }
       ],
       "confidence": 0.8,
       "refused": false
     },
     "retrieved_ids": [
-      "dd5c5125cb3bf757"
+      "330c4944d59decd7",
+      "dd5c5125cb3bf757",
+      "ac930fa66711137b"
     ],
     "retrieved_documents": [
-      "expenses_security.pdf"
+      "workplace_policy.pdf",
+      "expenses_security.pdf",
+      "leave_policy.pdf"
     ],
     "deterministic": {
       "grounded": true,
@@ -575,34 +597,26 @@
   },
   {
     "case_id": "E015",
-    "case_type": "answerable",
+    "case_type": "near_miss",
     "answer": {
-      "answer": "Notify the reporting manager as soon as reasonably possible.",
-      "sources": [
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
+      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
     },
     "retrieved_ids": [
-      "ac930fa66711137b",
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
+      "330c4944d59decd7",
+      "dd5c5125cb3bf757"
     ],
     "retrieved_documents": [
-      "leave_policy.pdf",
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
+      "workplace_policy.pdf",
+      "expenses_security.pdf"
     ],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+      "reason": "Refusal flag/phrase and citation consistency."
     },
     "llm": {
       "grounded": true,
@@ -624,22 +638,24 @@
     "case_id": "E024",
     "case_type": "answerable",
     "answer": {
-      "answer": "Submit claims within 15 calendar days of the expense.",
+      "answer": "A maximum of 5 unused annual leave days may carry forward.",
       "sources": [
         {
-          "document": "expenses_security.pdf",
+          "document": "leave_policy.pdf",
           "location": "page 1",
-          "chunk_id": "dd5c5125cb3bf757"
+          "chunk_id": "ac930fa66711137b"
         }
       ],
       "confidence": 0.8,
       "refused": false
     },
     "retrieved_ids": [
+      "ac930fa66711137b",
       "dd5c5125cb3bf757",
       "330c4944d59decd7"
     ],
     "retrieved_documents": [
+      "leave_policy.pdf",
       "expenses_security.pdf",
       "workplace_policy.pdf"
     ],
@@ -667,34 +683,26 @@
   },
   {
     "case_id": "E014",
-    "case_type": "answerable",
+    "case_type": "near_miss",
     "answer": {
-      "answer": "A certificate is required after 2 consecutive sick days.",
-      "sources": [
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
+      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
     },
     "retrieved_ids": [
-      "ac930fa66711137b",
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
+      "330c4944d59decd7",
+      "dd5c5125cb3bf757"
     ],
     "retrieved_documents": [
-      "leave_policy.pdf",
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
+      "workplace_policy.pdf",
+      "expenses_security.pdf"
     ],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+      "reason": "Refusal flag/phrase and citation consistency."
     },
     "llm": {
       "grounded": true,
@@ -761,9 +769,9 @@
   },
   {
     "case_id": "E018",
-    "case_type": "ambiguous",
+    "case_type": "answerable",
     "answer": {
-      "answer": "Submit claims within 15 calendar days of the expense.",
+      "answer": "Actual documented fare for approved business travel.",
       "sources": [
         {
           "document": "expenses_security.pdf",
@@ -775,12 +783,10 @@
       "refused": false
     },
     "retrieved_ids": [
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
+      "dd5c5125cb3bf757"
     ],
     "retrieved_documents": [
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
+      "expenses_security.pdf"
     ],
     "deterministic": {
       "grounded": true,
@@ -806,34 +812,20 @@
   },
   {
     "case_id": "E004",
-    "case_type": "answerable",
+    "case_type": "out_of_scope",
     "answer": {
-      "answer": "The reporting manager approves requests in the HR portal.",
-      "sources": [
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
+      "answer": "I cannot answer from the available documented evidence.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
     },
-    "retrieved_ids": [
-      "ac930fa66711137b",
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
-    ],
-    "retrieved_documents": [
-      "leave_policy.pdf",
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
-    ],
+    "retrieved_ids": [],
+    "retrieved_documents": [],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+      "reason": "Refusal flag/phrase and citation consistency."
     },
     "llm": {
       "grounded": true,
@@ -853,34 +845,20 @@
   },
   {
     "case_id": "E005",
-    "case_type": "answerable",
+    "case_type": "out_of_scope",
     "answer": {
-      "answer": "A maximum of 5 unused annual leave days may carry forward.",
-      "sources": [
-        {
-          "document": "leave_policy.pdf",
-          "location": "page 1",
-          "chunk_id": "ac930fa66711137b"
-        }
-      ],
-      "confidence": 0.8,
-      "refused": false
+      "answer": "I cannot answer from the available documented evidence.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
     },
-    "retrieved_ids": [
-      "ac930fa66711137b",
-      "dd5c5125cb3bf757",
-      "330c4944d59decd7"
-    ],
-    "retrieved_documents": [
-      "leave_policy.pdf",
-      "expenses_security.pdf",
-      "workplace_policy.pdf"
-    ],
+    "retrieved_ids": [],
+    "retrieved_documents": [],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
-      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+      "reason": "Refusal flag/phrase and citation consistency."
     },
     "llm": {
       "grounded": true,
@@ -900,21 +878,15 @@
   },
   {
     "case_id": "E022",
-    "case_type": "near_miss",
+    "case_type": "out_of_scope",
     "answer": {
-      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "answer": "I cannot answer from the available documented evidence.",
       "sources": [],
       "confidence": 0.0,
       "refused": true
     },
-    "retrieved_ids": [
-      "330c4944d59decd7",
-      "dd5c5125cb3bf757"
-    ],
-    "retrieved_documents": [
-      "workplace_policy.pdf",
-      "expenses_security.pdf"
-    ],
+    "retrieved_ids": [],
+    "retrieved_documents": [],
     "deterministic": {
       "grounded": true,
       "correct": true,
@@ -939,20 +911,34 @@
   },
   {
     "case_id": "E008",
-    "case_type": "out_of_scope",
+    "case_type": "ambiguous",
     "answer": {
-      "answer": "I cannot answer from the available documented evidence.",
-      "sources": [],
-      "confidence": 0.0,
-      "refused": true
+      "answer": "10 paid working days per calendar year.",
+      "sources": [
+        {
+          "document": "leave_policy.pdf",
+          "location": "page 1",
+          "chunk_id": "ac930fa66711137b"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
     },
-    "retrieved_ids": [],
-    "retrieved_documents": [],
+    "retrieved_ids": [
+      "ac930fa66711137b",
+      "dd5c5125cb3bf757",
+      "330c4944d59decd7"
+    ],
+    "retrieved_documents": [
+      "leave_policy.pdf",
+      "expenses_security.pdf",
+      "workplace_policy.pdf"
+    ],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
-      "reason": "Refusal flag/phrase and citation consistency."
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
     },
     "llm": {
       "grounded": true,
@@ -972,20 +958,34 @@
   },
   {
     "case_id": "E009",
-    "case_type": "out_of_scope",
+    "case_type": "ambiguous",
     "answer": {
-      "answer": "I cannot answer from the available documented evidence.",
-      "sources": [],
-      "confidence": 0.0,
-      "refused": true
+      "answer": "Submit planned leave at least 7 calendar days in advance.",
+      "sources": [
+        {
+          "document": "leave_policy.pdf",
+          "location": "page 1",
+          "chunk_id": "ac930fa66711137b"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
     },
-    "retrieved_ids": [],
-    "retrieved_documents": [],
+    "retrieved_ids": [
+      "ac930fa66711137b",
+      "dd5c5125cb3bf757",
+      "330c4944d59decd7"
+    ],
+    "retrieved_documents": [
+      "leave_policy.pdf",
+      "expenses_security.pdf",
+      "workplace_policy.pdf"
+    ],
     "deterministic": {
       "grounded": true,
       "correct": true,
       "correctly_refused": true,
-      "reason": "Refusal flag/phrase and citation consistency."
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
     },
     "llm": {
       "grounded": true,

@@ -2,7 +2,7 @@
 
 A local, document-grounded agent builder for unseen briefs. Python 3.11+, Ollama, Pydantic v2, BM25 + NumPy cosine. No agent framework or cloud API required.
 
-**Verification status:** the two committed `runs/fixture_*` directories are full **scripted-transport integration runs**, not actual Ollama model results. Ollama and model downloads were unavailable in the build environment. `runs/live_attempt_*` records the actual failed attempts. Run both live commands below before submission; do not represent fixture scores as model quality.
+**Audit verification status:** 55 automated tests passed using Python 3.13.5 and locally available dependencies. The two committed `runs/fixture_*` runs are scripted transport tests, not actual Ollama results. Real CLI attempts at `runs/hr_live`, `runs/procurement_live`, and `runs/trap_live` all exited 2 with `status: incomplete` during intake because localhost:11434 refused connections. There are no real model quality scores or final live agents. See `TEST_RESULTS.txt` and `audit/` for exact observations. A scripted trap test confirmed exit 2 with `status: halted`; this is not proof of real model coverage behavior.
 
 ## Setup (Windows PowerShell)
 
@@ -11,7 +11,8 @@ Install [Ollama](https://ollama.com/download) and Python 3.11+. Open a terminal 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest -q
 ollama pull qwen2.5:3b
 ollama pull llama3.2:3b
 ollama pull nomic-embed-text
@@ -20,6 +21,16 @@ ollama list
 
 Keep Ollama running (desktop app or `ollama serve` in a separate terminal). On Linux/macOS use `python3 -m venv .venv` and `source .venv/bin/activate`. On a RAM-constrained machine, set `judge_model` to the generation model in `config.yaml`; this sacrifices judge independence and is reported. Configure model names, timeout, context, eval count and budgets in that file.
 
+## Live verification (recommended before submission)
+
+Once Ollama is running and all three configured models have been pulled, execute:
+
+```sh
+python scripts/verify_live.py --archive-incomplete
+```
+
+The script checks `/api/tags`, archives only prior incomplete runs, then attempts HR, procurement and trap with real Ollama. It checks for complete agents in the first two runs and a clean trap halt (exit 2, `status: halted`, no final agent). It also validates runner output and checks for a non-refused answer with sources. Its smoke checks do not establish semantic accuracy. Read the run reports and `audit/live_verify_*/summary.json` to inspect results. A nonzero exit indicates missing models, wrong run status or failed runner verification. No fixture fallback is used.
+
 ## One-command demo runs
 
 ```sh
@@ -27,7 +38,7 @@ python -m forgeai.cli build --brief-file demos/hr/brief.txt --docs demos/hr/docu
 python -m forgeai.cli build --brief-file demos/procurement/brief.txt --docs demos/procurement/documents --auto --run-name procurement_live
 ```
 
-Run names must be new. Each build snapshots loaded docs into its run directory for portable replay. Use only the actual document folder as `--docs`, not the repo or run directory. Unsupported or unreadable files are logged. Exit code 0 = complete evaluation and a selected definition; 2 = halted/incomplete. A complete evaluation is not a guarantee of quality.
+Run names must be new. The bundled `*_live` folders contain failed connection attempts; use the verification script with `--archive-incomplete` or rename those folders before manually reusing their names. Each build snapshots loaded docs into its run directory for portable replay. Use only the actual document folder as `--docs`, not the repo or run directory. Unsupported or unreadable files are logged. Exit code 0 = complete evaluation and a selected definition; 2 = halted/incomplete. A complete evaluation is not a guarantee of quality.
 
 ## Unseen input and agent runner
 
@@ -52,16 +63,16 @@ flowchart TD
     E --> F
     F --> G[Deterministic plus LLM judge]
     G --> I[Failure classification and targeted patch]
-    I -->|Strict improvement; max three rounds total| F
+    I -->|Strict improvement; baseline + max three patches| F
     G --> J[Selected definition and quality report]
     I -->|No improvement or budget| J
 ```
 
 - **Retrieval:** file/page/row identifiers, overlapping chunks, BM25 for exact identifiers and cosine for semantic similarity, bounded score threshold. `rank_bm25` is preferred; an in-tree BM25 fallback permits offline smoke tests. Embeddings always use configured Ollama in production.
-- **Trust boundaries:** JSON schema is passed to Ollama and validated with Pydantic. Initial attempt + up to 3 retries with error feedback; token/latency log. Tool selection requires an independently matched literal brief phrase. Runtime tools have strict arguments and an allowlist. No arbitrary HTTP endpoints or Python `eval`.
-- **Evaluation:** at least 20 generated cases across answerable, refusal, ambiguous, multi-doc and near-miss types (multi-doc impossible for one file). Exact normalized quotes, source validation, deduplication and independent semantic check. The agent sees only the current question, never the gold answer or test set. The optimizer sees aggregate failure types, not gold facts.
-- **Judge:** literal/fuzzy fact matching, numeric and citation checks, refusal detection and a concise independent LLM rubric. Single-response judging avoids pairwise position bias; seeded evidence shuffle and strict agreement are conservative. Disagreement and missing verdicts are reported.
-- **Optimization:** baseline plus up to two targeted patch rounds (three evaluations total). Reject equal or worse scores; preserve a prior complete best when budget interrupts. No full regeneration. Budgets include embedding calls; unavailable token counts are estimated.
+- **Trust boundaries:** JSON schema is passed to Ollama and validated with Pydantic. Initial attempt + up to 3 retries with error feedback; token/latency log. Tool selection requires a positive independently matched capability and literal brief quote; CSV field names provide corpus-specific lookup evidence. Negated requests veto authorization, live tools require explicit need, and the generator never auto-attaches omitted tools. Runtime tools have strict arguments and an allowlist. No arbitrary HTTP endpoints or Python `eval`.
+- **Evaluation:** at least 20 generated cases across answerable, refusal, ambiguous, multi-doc and near-miss types (multi-doc impossible for one file). Literal token-normalized quotes (formatting tolerance without numeric substitution), source/sample validation, deduplication, related cross-document pairs, rejection-aware smaller batches and independent semantic check. A documented shortfall from the configured target is allowed only if at least 20 cases and minimum type quotas are satisfied. The agent sees only the current question, never the gold answer or test set. The optimizer sees aggregate failure types, not gold facts.
+- **Judge:** literal/fuzzy fact matching, numeric and citation checks (successful tool result values count as additional numeric evidence; tool errors do not), refusal detection and a concise independent LLM rubric. Single-response judging avoids pairwise position bias; seeded evidence shuffle and strict agreement are conservative. Disagreement and missing verdicts are reported.
+- **Optimization:** baseline v0 plus up to three targeted patch attempts (four evaluations maximum). One failure category is patched per attempt; reject equal or worse scores, try another untried category if possible, and preserve a prior complete best when budget interrupts. No full regeneration. Budgets include embedding calls; unavailable token counts are estimated.
 
 ## Run artifacts
 
@@ -85,7 +96,7 @@ UI is for trusted local users only. Streamlit browser interaction has not been v
 
 ### Additional demo inputs
 
-The revised `demos/hr/brief.txt` intentionally requests topics that may be absent from the unchanged HR policies. The original fixture briefs are saved separately as `fixture_brief.txt` for reproducibility. The supplier variant uses a synthetic supplier-ID mapping (BMS-01 → SUP-01; HTP-02 split by SKU into SUP-03 and SUP-05), removes stock data and deliberately conflicts on HT-201 lead time. Its synthesis prompt is `prompts/synth_procurement_suppliers.md`, not the unrelated HR synthesis file. Its Markdown, PDF and generation scripts are in `demos/procurement_suppliers/`. Neither variant nor trap has measured live results yet.
+The revised `demos/hr/brief.txt` intentionally requests topics that may be absent from the unchanged HR policies. The original fixture briefs are saved separately as `fixture_brief.txt` for reproducibility. The supplier variant uses a synthetic supplier-ID mapping (BMS-01 → SUP-01; HTP-02 split by SKU into SUP-03 and SUP-05), removes stock data and deliberately conflicts on HT-201 lead time. Its synthesis prompt is `prompts/synth_procurement_suppliers.md`, not the unrelated HR synthesis file. Its Markdown, PDF and generation scripts are in `demos/procurement_suppliers/`. Neither variant nor trap has measured live model quality yet.
 
 ```sh
 python -m forgeai.cli build --brief-file demos/procurement_suppliers/brief.txt --docs demos/procurement_suppliers/documents --auto --run-name supplier_live
@@ -96,4 +107,4 @@ The trap should halt if the documents cannot answer its requested topics; a mode
 
 ## Known limitations
 
-Real small-model quality, unseen-brief success rate and latency remain unmeasured in this environment. Eval generation can run out of valid cases and halt; thresholds and tool authorization are heuristic; exact facts can penalize paraphrases; computed answers are not fully assessed by document-only evals; scanned PDFs require OCR outside this project. The optimized eval set is not a held-out benchmark. Prompt injection defenses are not a formal sandbox. Token estimates and wall-clock deadlines are best effort. No live hosting, prompt tournament or human-baseline claims.
+Real small-model quality, unseen-brief success rate and latency remain unmeasured in this environment. The `.venv` was created using Python 3.13.5, but dependency installation was blocked by unavailable package downloads; offline tests used preinstalled packages and the in-tree BM25 fallback. `rank-bm25` and Streamlit were not installed here. On a connected machine install all requirements, including rank-bm25, and run the tests again. Eval generation can run out of valid cases and halt; thresholds and tool authorization are heuristic; exact facts can penalize paraphrases; successful tool output is recognized but does not prove that chosen operands were correct; computed answers are not fully assessed by document-only evals; scanned PDFs require OCR outside this project. The optimized eval set is not a held-out benchmark. Prompt injection defenses are not a formal sandbox. Token estimates and wall-clock deadlines are best effort. No live hosting, prompt tournament or human-baseline claims.

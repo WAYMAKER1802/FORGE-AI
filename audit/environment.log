@@ -1,0 +1,7 @@
+Python 3.13.5
+Python 3.13.5
+ollama binary not found
+curl: (7) Failed to connect to localhost port 11434 after 0 ms: Could not connect to server
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: ollama.com

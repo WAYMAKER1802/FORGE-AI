@@ -77,14 +77,14 @@ Failure category counts:
 No failures observed on the selected generated set. Unseen questions, adversarial instructions, unsupported claims and distribution shift remain untested; no guarantee of perfect quality.
 
 ## Evaluation generation audit
-- Validated case counts: {'answerable': 11, 'out_of_scope': 4, 'multi_doc': 3, 'ambiguous': 3, 'near_miss': 3}; target {'out_of_scope': 4, 'near_miss': 3, 'ambiguous': 3, 'multi_doc': 3, 'answerable': 11}
+- Validated case counts: {'answerable': 11, 'out_of_scope': 4, 'ambiguous': 3, 'multi_doc': 3, 'near_miss': 3}; target {'out_of_scope': 4, 'near_miss': 3, 'ambiguous': 3, 'multi_doc': 3, 'answerable': 11}; minimum {'out_of_scope': 2, 'near_miss': 2, 'ambiguous': 2, 'multi_doc': 2, 'answerable': 8}
 
 ## Budget used
 ```json
 {
-  "tokens": 88072,
-  "elapsed_seconds": 0.277,
-  "calls": 202,
+  "tokens": 88356,
+  "elapsed_seconds": 0.259,
+  "calls": 204,
   "failed_calls": 0,
   "estimated_token_calls": 0,
   "token_budget": 600000,
@@ -94,10 +94,10 @@ No failures observed on the selected generated set. Unseen questions, adversaria
 
 ## Known limitations
 - Small local models can misread scope, output malformed JSON, miss paraphrases, or approve weak tests. Schema validity is not semantic correctness.
-- Literal facts and fuzzy matching can penalize valid paraphrases; numeric checks are intentionally conservative and may reject legitimate calculations or conversions.
+- Literal facts and fuzzy matching can penalize valid paraphrases; numeric checks are intentionally conservative and may reject legitimate rounding or conversions; successful tool result numbers are recognized.
 - Refusals and citations are syntactically guarded, not formally proven. LLM prompt injection defenses and heuristic tool authorization are not a security sandbox.
 - Retrieval thresholds are heuristic, not calibrated probabilities. Scanned PDFs require external OCR; large corpora are bounded by configured limits.
-- Tools are read-only, with a fixed weather endpoint; tool-derived answers are not fully assessed by the document-centric judge.
+- Tools are read-only, with a fixed weather endpoint; tool results are passed to both judges, but successful execution does not prove that the chosen operands or tool invocation were correct. Document-only evals do not fully exercise derived calculations.
 - The optimization set is reused for patch selection, but never inserted into agent retrieval or system prompt. An external held-out regression set is recommended.
 - Ollama token counts may be estimated for missing metrics/failed calls; network and model scheduling can overshoot a wall-clock deadline. Confidence is not calibrated.
 

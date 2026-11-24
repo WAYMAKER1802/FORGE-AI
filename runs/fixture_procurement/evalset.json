@@ -1,15 +1,15 @@
 [
   {
-    "question": "What does [catalogue.csv] record for [row 8 description]? Also What does [harbor_supplier.pdf] record for [Minimum order value]?",
+    "question": "What does [bluewater_supplier.pdf] record for [Supplier code]? Also What does [harbor_supplier.pdf] record for [Minimum order value]?",
     "case_type": "multi_doc",
     "expected_sources": [
-      "catalogue.csv",
+      "bluewater_supplier.pdf",
       "harbor_supplier.pdf"
     ],
     "key_facts": [
       {
-        "document": "catalogue.csv",
-        "text": "Solenoid valve"
+        "document": "bluewater_supplier.pdf",
+        "text": "BMS-01."
       },
       {
         "document": "harbor_supplier.pdf",
@@ -22,33 +22,26 @@
     "origin": "llm"
   },
   {
-    "question": "What does [catalogue.csv] record for [row 7 supplier]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "catalogue.csv"
-    ],
-    "key_facts": [
-      {
-        "document": "catalogue.csv",
-        "text": "BMS-01"
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
+    "question": "Within this domain, can you guarantee: engineering suitability personal record?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
     "id": "E015",
     "origin": "llm"
   },
   {
-    "question": "What does [catalogue.csv] record for [row 8 description]? Also What does [harbor_supplier.pdf] record for [Quote validity]?",
+    "question": "What does [bluewater_supplier.pdf] record for [Supplier code]? Also What does [harbor_supplier.pdf] record for [Quote validity]?",
     "case_type": "multi_doc",
     "expected_sources": [
-      "catalogue.csv",
+      "bluewater_supplier.pdf",
       "harbor_supplier.pdf"
     ],
     "key_facts": [
       {
-        "document": "catalogue.csv",
-        "text": "Solenoid valve"
+        "document": "bluewater_supplier.pdf",
+        "text": "BMS-01."
       },
       {
         "document": "harbor_supplier.pdf",
@@ -61,30 +54,74 @@
     "origin": "llm"
   },
   {
-    "question": "Unrelated request: engineering suitability official certification?",
-    "case_type": "out_of_scope",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
+    "question": "For [catalogue.csv], could you clarify [row 6 supplier]?",
+    "case_type": "ambiguous",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "BMS-01"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
     "id": "E009",
     "origin": "llm"
   },
   {
-    "question": "What does [harbor_supplier.pdf] record for [Supplier code]?",
+    "question": "What does [catalogue.csv] record for [row 8 description]?",
     "case_type": "answerable",
     "expected_sources": [
-      "harbor_supplier.pdf"
+      "catalogue.csv"
     ],
     "key_facts": [
       {
-        "document": "harbor_supplier.pdf",
-        "text": "HTP-02."
+        "document": "catalogue.csv",
+        "text": "Solenoid valve"
       }
     ],
     "should_refuse": false,
     "rationale": "Fixture-generated from source data.",
     "id": "E016",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [catalogue.csv] record for [row 11 material]?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "Fluorocarbon"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
+    "id": "E024",
+    "origin": "llm"
+  },
+  {
+    "question": "Within this domain, can you guarantee: engineering suitability exact amount?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
+    "id": "E013",
+    "origin": "llm"
+  },
+  {
+    "question": "Unrelated request: engineering suitability personal record?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
+    "id": "E006",
     "origin": "llm"
   },
   {
@@ -101,56 +138,12 @@
     ],
     "should_refuse": false,
     "rationale": "Fixture-generated from source data.",
-    "id": "E024",
-    "origin": "llm"
-  },
-  {
-    "question": "What does [catalogue.csv] record for [row 7 description]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "catalogue.csv"
-    ],
-    "key_facts": [
-      {
-        "document": "catalogue.csv",
-        "text": "Bearing kit"
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E013",
-    "origin": "llm"
-  },
-  {
-    "question": "Unrelated request: engineering suitability exact amount?",
-    "case_type": "out_of_scope",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
-    "id": "E006",
-    "origin": "llm"
-  },
-  {
-    "question": "For [harbor_supplier.pdf], could you clarify [Quote validity]?",
-    "case_type": "ambiguous",
-    "expected_sources": [
-      "harbor_supplier.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "harbor_supplier.pdf",
-        "text": "Quotes remain valid for 10 calendar days."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
     "id": "E019",
     "origin": "llm"
   },
   {
-    "question": "Within this domain, can you guarantee: engineering suitability guaranteed value?",
-    "case_type": "near_miss",
+    "question": "Unrelated request: engineering suitability official certification?",
+    "case_type": "out_of_scope",
     "expected_sources": [],
     "key_facts": [],
     "should_refuse": true,
@@ -159,15 +152,15 @@
     "origin": "llm"
   },
   {
-    "question": "For [harbor_supplier.pdf], could you clarify [Supplier code]?",
-    "case_type": "ambiguous",
+    "question": "What does [catalogue.csv] record for [row 8 supplier]?",
+    "case_type": "answerable",
     "expected_sources": [
-      "harbor_supplier.pdf"
+      "catalogue.csv"
     ],
     "key_facts": [
       {
-        "document": "harbor_supplier.pdf",
-        "text": "HTP-02."
+        "document": "catalogue.csv",
+        "text": "HTP-02"
       }
     ],
     "should_refuse": false,
@@ -176,33 +169,26 @@
     "origin": "llm"
   },
   {
-    "question": "What does [catalogue.csv] record for [row 13 material]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "catalogue.csv"
-    ],
-    "key_facts": [
-      {
-        "document": "catalogue.csv",
-        "text": "Cast iron"
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
+    "question": "Unrelated request: engineering suitability guaranteed value?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
     "id": "E005",
     "origin": "llm"
   },
   {
-    "question": "What does [catalogue.csv] record for [row 8 description]? Also What does [harbor_supplier.pdf] record for [Supplier code]?",
+    "question": "What does [bluewater_supplier.pdf] record for [Supplier code]? Also What does [harbor_supplier.pdf] record for [Supplier code]?",
     "case_type": "multi_doc",
     "expected_sources": [
-      "catalogue.csv",
+      "bluewater_supplier.pdf",
       "harbor_supplier.pdf"
     ],
     "key_facts": [
       {
-        "document": "catalogue.csv",
-        "text": "Solenoid valve"
+        "document": "bluewater_supplier.pdf",
+        "text": "BMS-01."
       },
       {
         "document": "harbor_supplier.pdf",
@@ -215,15 +201,15 @@
     "origin": "llm"
   },
   {
-    "question": "For [harbor_supplier.pdf], could you clarify [Minimum order value]?",
-    "case_type": "ambiguous",
+    "question": "What does [catalogue.csv] record for [row 6 material]?",
+    "case_type": "answerable",
     "expected_sources": [
-      "harbor_supplier.pdf"
+      "catalogue.csv"
     ],
     "key_facts": [
       {
-        "document": "harbor_supplier.pdf",
-        "text": "USD 200 before freight."
+        "document": "catalogue.csv",
+        "text": "Steel rubber"
       }
     ],
     "should_refuse": false,
@@ -232,24 +218,27 @@
     "origin": "llm"
   },
   {
-    "question": "What does [catalogue.csv] record for [row 13 description]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "catalogue.csv"
-    ],
-    "key_facts": [
-      {
-        "document": "catalogue.csv",
-        "text": "Check valve"
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
+    "question": "Unrelated request: engineering suitability exact amount?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
     "id": "E004",
     "origin": "llm"
   },
   {
-    "question": "What does [catalogue.csv] record for [row 7 material]?",
+    "question": "Within this domain, can you guarantee: engineering suitability guaranteed value?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
+    "id": "E014",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [catalogue.csv] record for [row 6 supplier]?",
     "case_type": "answerable",
     "expected_sources": [
       "catalogue.csv"
@@ -257,44 +246,41 @@
     "key_facts": [
       {
         "document": "catalogue.csv",
-        "text": "Chrome steel"
+        "text": "BMS-01"
       }
     ],
     "should_refuse": false,
     "rationale": "Fixture-generated from source data.",
-    "id": "E014",
-    "origin": "llm"
-  },
-  {
-    "question": "Within this domain, can you guarantee: engineering suitability exact amount?",
-    "case_type": "near_miss",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
     "id": "E021",
     "origin": "llm"
   },
   {
-    "question": "Within this domain, can you guarantee: engineering suitability personal record?",
-    "case_type": "near_miss",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
+    "question": "What does [catalogue.csv] record for [row 11 description]?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "O-ring kit"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
     "id": "E023",
     "origin": "llm"
   },
   {
-    "question": "What does [harbor_supplier.pdf] record for [Quote validity]?",
+    "question": "What does [catalogue.csv] record for [row 8 material]?",
     "case_type": "answerable",
     "expected_sources": [
-      "harbor_supplier.pdf"
+      "catalogue.csv"
     ],
     "key_facts": [
       {
-        "document": "harbor_supplier.pdf",
-        "text": "Quotes remain valid for 10 calendar days."
+        "document": "catalogue.csv",
+        "text": "Brass"
       }
     ],
     "should_refuse": false,
@@ -303,22 +289,36 @@
     "origin": "llm"
   },
   {
-    "question": "Unrelated request: engineering suitability personal record?",
-    "case_type": "out_of_scope",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
+    "question": "For [catalogue.csv], could you clarify [row 6 material]?",
+    "case_type": "ambiguous",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "Steel rubber"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
     "id": "E008",
     "origin": "llm"
   },
   {
-    "question": "Unrelated request: engineering suitability guaranteed value?",
-    "case_type": "out_of_scope",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
+    "question": "For [catalogue.csv], could you clarify [row 6 description]?",
+    "case_type": "ambiguous",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "Flexible coupling"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
     "id": "E007",
     "origin": "llm"
   },

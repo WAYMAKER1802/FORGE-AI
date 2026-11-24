@@ -1,5 +1,5 @@
 # Iteration log
-Baseline counts as round 1; at most three evaluation rounds. Equal or lower scores trigger rollback.
+Baseline v0 plus at most three targeted optimization attempts. Equal or lower scores trigger rollback; another failure category may be tried.
 
 ## Round 0 / agent_v0
 Before: not measured; after: 95.8%; accepted: True; cases: 24/24

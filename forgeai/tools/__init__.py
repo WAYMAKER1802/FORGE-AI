@@ -26,21 +26,60 @@ REGISTRY={
 def registry_info():
     return [dict(name=n,description=d,use_when=u,parameters=s.model_json_schema()) for n,(s,d,u) in REGISTRY.items()]
 
+# Conservative capability evidence, not a list of domain-specific keywords.
+# Match intent in the brief, with structural corpus checks for table access.
 PATTERNS={
- 'csv_lookup':r'\b(csv|catalog(?:ue)?|sku|part numbers?|table lookup|spreadsheet|inventory)\b',
- 'calculator':r'\b(calculat\w*|arithmetic|order totals?|total costs?|cost calculation|multiply|sum|conversion|compute|extended price|discount calculation)\b',
- 'http_api':r'\b(weather|forecast|temperature forecast|open.meteo)\b',
- 'current_date':r'\b(today|current date|date.relative|days until|as of now|current day)\b'}
+ 'csv_lookup':r"\b(?:look\s*up|find|retrieve|search|filter|match|identify|list|check|compare|which|what|answer|provide|show|return|display|tell|give|see)\b[^.;!?]{0,100}\b(?:rows?|records?|entries|items?|products?|parts?|part numbers?|skus?|catalog(?:ue)?|tables?|spreadsheets?|csv|prices?|unit costs?|rates?|model numbers?|models?|inventory|serial numbers?|codes?|identifiers?)\b|\b(?:csv|catalog(?:ue)?|table|spreadsheet)\s+(?:lookup|search|queries|questions|data)\b|\b(?:prices?|rates?|details?|specifications?)\s+(?:for|by|of)\s+(?:each|a|an|given|specific|selected)\b",
+ 'calculator':r"\b(?:calculat\w*|arithmetic|multiply|divide|sum|compute|conversion|convert|add up|work out|how much[^.;!?]{0,70}(?:cost|pay|spend|charge)|total(?:s|ling)? (?:costs?|prices?|amounts?|charges?|bills?|order values?|for|of)|order totals?|price totals?|totals\b|combined (?:cost|price|amount)|extended price|discounted (?:cost|price)|price after|cost after|final (?:bill|price|cost)|estimate (?:the )?(?:bill|cost|price)|cost of (?:buying|ordering)|budget estimates?|pricing math|quantity-based pricing|amount payable|what[^.;!?]{0,40}owe|apply[^.;!?]{0,50}(?:discounts?|markups?|tax(?:es)?|percentages?)|(?:hours|quantities|units)[^.;!?]{0,60}(?:rates?|unit prices?))\b|\b(?:prices?|costs?|amounts?)\b[^.;!?]{0,65}\b(?:quantities|quantity|units|discounts?|taxes|percentages)\b",
+ 'http_api':r"\b(?:live|current|real.time|today.s|up.to.date)\s+(?:local\s+)?weather|\bopen.meteo\b|\b(?:fetch|check|get|provide|report)\b[^.;!?]{0,35}\b(?:weather|weather conditions)\b",
+ 'current_date':r"\b(?:current date|today.s date|date today|what day is it|days (?:until|since|remaining)|as of (?:today|now)|date.relative|current day|how long (?:until|since)|from today)\b"}
+_NEG=r"\b(?:no|not|never|without|exclude|refuse|avoid|prohibit|forbid|mustn.t|don.t|doesn.t|cannot|can.t|shouldn.t|rather than|instead of)\b"
+_POST_NEG=r"\b(?:not (?:needed|required|allowed|permitted|supported)|unnecessary|(?:out of|outside) scope|prohibited|forbidden|excluded|disabled)\b"
+
+def _csv_intent_pattern(corpus):
+    # The CSV loader exposes each field name in a row segment. Use these real
+    # corpus-specific fields to authorize unseen vocabularies (e.g. membership
+    # status, pressure class, or room assignment), not just catalogue jargon.
+    labels=set(); seen=set()
+    for seg in getattr(corpus,'segments',()):
+        if not seg.document.lower().endswith('.csv') or seg.document in seen:continue
+        seen.add(seg.document)
+        for field in seg.text.split(' | '):
+            label=field.split(':',1)[0].strip()
+            parts=re.findall(r'[^\W_]+',label,re.UNICODE)
+            if parts and len(''.join(parts))>=3:
+                labels.add(r'[\s_-]+'.join(re.escape(x) for x in parts))
+        if len(labels)>=100:break
+    if not labels:return PATTERNS['csv_lookup']
+    action=r'\b(?:look up|find|retrieve|search|filter|match|identify|list|check|compare|which|what|answer|provide|show|return|display|tell|give|see)\b'
+    fields=r'\b(?:'+'|'.join(sorted(labels))+r')\b'
+    return PATTERNS['csv_lookup']+'|'+action+r'[^.;!?]{0,100}'+fields
+
+def capability_quotes(name, brief, corpus):
+    if name not in PATTERNS:return []
+    if name=='csv_lookup' and not any(d.name.lower().endswith('.csv') for d in corpus.documents):return []
+    # Split only at sentence boundaries, semicolons and contrast markers. Keep
+    # coordinated negative lists together ("no weather or current date").
+    clauses=re.split(r'(?<=[.!?;])\s+|[;\n]+|\b(?:but|however|whereas)\b',brief,flags=re.I)
+    positive=[]; denied=False
+    pattern=_csv_intent_pattern(corpus) if name=='csv_lookup' else PATTERNS[name]
+    for clause in clauses:
+        for m in re.finditer(pattern,clause,re.I):
+            before=clause[:m.start()]; after=clause[m.end():]
+            if re.search(_NEG+r'[^.;!?]*$',before,re.I) or re.search(_NEG,m.group(),re.I) or re.search(r'^[^.;!?]{0,40}'+_POST_NEG,after,re.I):
+                denied=True
+            else:positive.append(m.group().strip())
+        # Explicit denial by tool name or broad capability term overrides a
+        # positive request elsewhere; prefer omission in a contradictory brief.
+        denial_terms={ 'csv_lookup':r'csv(?:[ _-]lookup)?|table lookup|spreadsheet(?: lookup)?', 'calculator':r'calculator|calculations?|arithmetic|math|computations?|totals?', 'http_api':r'http[ _-]api|weather|forecasts?|external apis?|external services?|network access|internet access', 'current_date':r'current[ _-]date|today.s date|date tool|live dates?' }[name]
+        if re.search(_NEG+r'[^.;!?]{0,100}\b(?:'+denial_terms+r')\b',clause,re.I) or re.search(r'\b(?:'+denial_terms+r')\b[^.;!?]{0,30}'+_POST_NEG,clause,re.I):denied=True
+    # A blanket tool ban is also authoritative.
+    if re.search(r'\b(?:no|without|never use|do not use|don.t use)\s+(?:any\s+)?tools?\b',brief,re.I):denied=True
+    if name=='http_api' and re.search(r'\b(?:no|without|never use|do not use|don.t use)\s+(?:any\s+)?external\s+tools?\b',brief,re.I):denied=True
+    return [] if denied else positive
 
 def permitted(name, brief, corpus):
-    # Conservative independent evidence gate. A generated justification cannot authorize itself.
-    if not re.search(PATTERNS[name],brief,re.I): return False
-    if name=='csv_lookup' and not any(d.name.lower().endswith('.csv') for d in corpus.documents):return False
-    # A negation near a tool trigger should not authorize that tool.
-    for match in re.finditer(PATTERNS[name],brief,re.I):
-        before=brief[max(0,match.start()-55):match.start()]
-        if not re.search(r'\b(no|not|never|without|exclude|refuse)\b[^.;!?]{0,45}$',before,re.I): return True
-    return False
+    return bool(capability_quotes(name,brief,corpus))
 
 def calculate(expression):
     tree=ast.parse(expression,mode='eval'); ops={ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:operator.truediv,ast.Mod:operator.mod,ast.Pow:operator.pow,ast.FloorDiv:operator.floordiv}

@@ -1,5 +1,5 @@
 """Stable relative source identifiers; BM25 + normalized cosine with no vector DB."""
-import csv, hashlib, re, math
+import csv, hashlib, re, math, unicodedata
 from pathlib import Path
 from collections import Counter
 from dataclasses import dataclass
@@ -20,6 +20,21 @@ except ImportError:  # Offline fallback for restricted environments; same BM25 f
 
 def tokens(text): return re.findall(r'[^\W_]+(?:[.-][^\W_]+)*',text.casefold(),re.UNICODE)
 def normalize(text): return ' '.join(tokens(text))
+
+# Literal quote equivalence, not fuzzy paraphrase acceptance. Preserve numeric
+# signs, decimals, units and percent; allow typography and word separators.
+_QUOTE_TOKEN=re.compile(r"[+-]?\d+(?:,\d{3})*(?:\.\d+)?|[^\W\d_]+|[%‰°/<>≤≥=+$€£₹]",re.UNICODE)
+def quote_tokens(text):
+    text=unicodedata.normalize('NFKC',text).casefold().replace('−','-')
+    text=re.sub(r'[\u00ad]','',text)
+    # Hyphens between numbers and alphabetic units are separators, not minus signs.
+    text=re.sub(r'(?<=\d)[-‐‑–](?=[^\W\d_])',' ',text)
+    return tuple(x.replace(',','') if x[0].isdigit() or x[0] in '+-' else x for x in _QUOTE_TOKEN.findall(text))
+
+def quote_contains(phrase,text):
+    q=quote_tokens(phrase); t=quote_tokens(text)
+    return bool(q) and any(t[i:i+len(q)]==q for i in range(len(t)-len(q)+1))
+
 @dataclass(frozen=True)
 class Segment:
     document: str

@@ -1,73 +1,7 @@
 [
   {
-    "question": "What does [leave_policy.pdf] record for [Leave cancellation]?",
+    "question": "What does [expenses_security.pdf] record for [Meal reimbursement limit]?",
     "case_type": "answerable",
-    "expected_sources": [
-      "leave_policy.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "leave_policy.pdf",
-        "text": "A manager must approve any cancellation after confirmation."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E017",
-    "origin": "llm"
-  },
-  {
-    "question": "What does [leave_policy.pdf] record for [Carry forward expiry]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "leave_policy.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "leave_policy.pdf",
-        "text": "Carried leave expires on 31 March of the following year."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E013",
-    "origin": "llm"
-  },
-  {
-    "question": "What does [workplace_policy.pdf] record for [Standard working hours]? Also What does [leave_policy.pdf] record for [Annual leave entitlement]?",
-    "case_type": "multi_doc",
-    "expected_sources": [
-      "workplace_policy.pdf",
-      "leave_policy.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "workplace_policy.pdf",
-        "text": "Monday to Friday, 09:00 to 17:30 local time."
-      },
-      {
-        "document": "leave_policy.pdf",
-        "text": "24 working days per calendar year."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E010",
-    "origin": "llm"
-  },
-  {
-    "question": "Within this domain, can you guarantee: payroll exact amount?",
-    "case_type": "near_miss",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
-    "id": "E021",
-    "origin": "llm"
-  },
-  {
-    "question": "For [expenses_security.pdf], could you clarify [Meal reimbursement limit]?",
-    "case_type": "ambiguous",
     "expected_sources": [
       "expenses_security.pdf"
     ],
@@ -79,21 +13,94 @@
     ],
     "should_refuse": false,
     "rationale": "Fixture-generated from source data.",
-    "id": "E020",
+    "id": "E017",
     "origin": "llm"
   },
   {
-    "question": "Unrelated request: payroll guaranteed value?",
-    "case_type": "out_of_scope",
+    "question": "Within this domain, can you guarantee: payroll exact amount?",
+    "case_type": "near_miss",
     "expected_sources": [],
     "key_facts": [],
     "should_refuse": true,
     "rationale": "Fixture refusal boundary.",
+    "id": "E013",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [expenses_security.pdf] record for [Expense submission deadline]? Also What does [workplace_policy.pdf] record for [Standard working hours]?",
+    "case_type": "multi_doc",
+    "expected_sources": [
+      "expenses_security.pdf",
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "expenses_security.pdf",
+        "text": "Submit claims within 15 calendar days of the expense."
+      },
+      {
+        "document": "workplace_policy.pdf",
+        "text": "Monday to Friday, 09:00 to 17:30 local time."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
+    "id": "E010",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [workplace_policy.pdf] record for [Core collaboration hours]?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "workplace_policy.pdf",
+        "text": "10:00 to 15:00 local time."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
+    "id": "E021",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [workplace_policy.pdf] record for [Lunch break]?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "workplace_policy.pdf",
+        "text": "A 30 minute unpaid lunch break is scheduled each workday."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
+    "id": "E020",
+    "origin": "llm"
+  },
+  {
+    "question": "For [leave_policy.pdf], could you clarify [Annual leave entitlement]?",
+    "case_type": "ambiguous",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "24 working days per calendar year."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
     "id": "E007",
     "origin": "llm"
   },
   {
-    "question": "Unrelated request: payroll exact amount?",
+    "question": "Unrelated request: payroll personal record?",
     "case_type": "out_of_scope",
     "expected_sources": [],
     "key_facts": [],
@@ -103,20 +110,20 @@
     "origin": "llm"
   },
   {
-    "question": "What does [workplace_policy.pdf] record for [Standard working hours]? Also What does [leave_policy.pdf] record for [Sick leave entitlement]?",
+    "question": "What does [expenses_security.pdf] record for [Expense submission deadline]? Also What does [workplace_policy.pdf] record for [Lunch break]?",
     "case_type": "multi_doc",
     "expected_sources": [
-      "workplace_policy.pdf",
-      "leave_policy.pdf"
+      "expenses_security.pdf",
+      "workplace_policy.pdf"
     ],
     "key_facts": [
       {
-        "document": "workplace_policy.pdf",
-        "text": "Monday to Friday, 09:00 to 17:30 local time."
+        "document": "expenses_security.pdf",
+        "text": "Submit claims within 15 calendar days of the expense."
       },
       {
-        "document": "leave_policy.pdf",
-        "text": "10 paid working days per calendar year."
+        "document": "workplace_policy.pdf",
+        "text": "A 30 minute unpaid lunch break is scheduled each workday."
       }
     ],
     "should_refuse": false,
@@ -125,15 +132,15 @@
     "origin": "llm"
   },
   {
-    "question": "What does [leave_policy.pdf] record for [Parental leave eligibility]?",
+    "question": "What does [expenses_security.pdf] record for [Receipt requirement]?",
     "case_type": "answerable",
     "expected_sources": [
-      "leave_policy.pdf"
+      "expenses_security.pdf"
     ],
     "key_facts": [
       {
-        "document": "leave_policy.pdf",
-        "text": "Permanent shore staff may apply through HR."
+        "document": "expenses_security.pdf",
+        "text": "An itemized receipt is required for every reimbursable claim."
       }
     ],
     "should_refuse": false,
@@ -142,30 +149,37 @@
     "origin": "llm"
   },
   {
-    "question": "Within this domain, can you guarantee: payroll personal record?",
-    "case_type": "near_miss",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
-    "id": "E023",
-    "origin": "llm"
-  },
-  {
-    "question": "What does [workplace_policy.pdf] record for [Standard working hours]? Also What does [leave_policy.pdf] record for [Annual leave notice]?",
-    "case_type": "multi_doc",
+    "question": "What does [leave_policy.pdf] record for [Leave approval]?",
+    "case_type": "answerable",
     "expected_sources": [
-      "workplace_policy.pdf",
       "leave_policy.pdf"
     ],
     "key_facts": [
       {
-        "document": "workplace_policy.pdf",
-        "text": "Monday to Friday, 09:00 to 17:30 local time."
+        "document": "leave_policy.pdf",
+        "text": "The reporting manager approves requests in the HR portal."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
+    "id": "E023",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [expenses_security.pdf] record for [Expense submission deadline]? Also What does [workplace_policy.pdf] record for [Core collaboration hours]?",
+    "case_type": "multi_doc",
+    "expected_sources": [
+      "expenses_security.pdf",
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "expenses_security.pdf",
+        "text": "Submit claims within 15 calendar days of the expense."
       },
       {
-        "document": "leave_policy.pdf",
-        "text": "Submit planned leave at least 7 calendar days in advance."
+        "document": "workplace_policy.pdf",
+        "text": "10:00 to 15:00 local time."
       }
     ],
     "should_refuse": false,
@@ -174,15 +188,15 @@
     "origin": "llm"
   },
   {
-    "question": "For [expenses_security.pdf], could you clarify [Receipt requirement]?",
-    "case_type": "ambiguous",
+    "question": "What does [workplace_policy.pdf] record for [Standard working hours]?",
+    "case_type": "answerable",
     "expected_sources": [
-      "expenses_security.pdf"
+      "workplace_policy.pdf"
     ],
     "key_facts": [
       {
-        "document": "expenses_security.pdf",
-        "text": "An itemized receipt is required for every reimbursable claim."
+        "document": "workplace_policy.pdf",
+        "text": "Monday to Friday, 09:00 to 17:30 local time."
       }
     ],
     "should_refuse": false,
@@ -208,7 +222,17 @@
     "origin": "llm"
   },
   {
-    "question": "What does [leave_policy.pdf] record for [Emergency leave]?",
+    "question": "Within this domain, can you guarantee: payroll personal record?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
+    "id": "E015",
+    "origin": "llm"
+  },
+  {
+    "question": "What does [leave_policy.pdf] record for [Carry forward]?",
     "case_type": "answerable",
     "expected_sources": [
       "leave_policy.pdf"
@@ -216,24 +240,7 @@
     "key_facts": [
       {
         "document": "leave_policy.pdf",
-        "text": "Notify the reporting manager as soon as reasonably possible."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E015",
-    "origin": "llm"
-  },
-  {
-    "question": "What does [expenses_security.pdf] record for [Expense submission deadline]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "expenses_security.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "expenses_security.pdf",
-        "text": "Submit claims within 15 calendar days of the expense."
+        "text": "A maximum of 5 unused annual leave days may carry forward."
       }
     ],
     "should_refuse": false,
@@ -242,19 +249,12 @@
     "origin": "llm"
   },
   {
-    "question": "What does [leave_policy.pdf] record for [Medical certificate]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "leave_policy.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "leave_policy.pdf",
-        "text": "A certificate is required after 2 consecutive sick days."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
+    "question": "Within this domain, can you guarantee: payroll guaranteed value?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
     "id": "E014",
     "origin": "llm"
   },
@@ -276,15 +276,15 @@
     "origin": "llm"
   },
   {
-    "question": "For [expenses_security.pdf], could you clarify [Expense submission deadline]?",
-    "case_type": "ambiguous",
+    "question": "What does [expenses_security.pdf] record for [Taxi reimbursement]?",
+    "case_type": "answerable",
     "expected_sources": [
       "expenses_security.pdf"
     ],
     "key_facts": [
       {
         "document": "expenses_security.pdf",
-        "text": "Submit claims within 15 calendar days of the expense."
+        "text": "Actual documented fare for approved business travel."
       }
     ],
     "should_refuse": false,
@@ -293,57 +293,23 @@
     "origin": "llm"
   },
   {
-    "question": "What does [leave_policy.pdf] record for [Leave approval]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "leave_policy.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "leave_policy.pdf",
-        "text": "The reporting manager approves requests in the HR portal."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E004",
-    "origin": "llm"
-  },
-  {
-    "question": "What does [leave_policy.pdf] record for [Carry forward]?",
-    "case_type": "answerable",
-    "expected_sources": [
-      "leave_policy.pdf"
-    ],
-    "key_facts": [
-      {
-        "document": "leave_policy.pdf",
-        "text": "A maximum of 5 unused annual leave days may carry forward."
-      }
-    ],
-    "should_refuse": false,
-    "rationale": "Fixture-generated from source data.",
-    "id": "E005",
-    "origin": "llm"
-  },
-  {
-    "question": "Within this domain, can you guarantee: payroll guaranteed value?",
-    "case_type": "near_miss",
-    "expected_sources": [],
-    "key_facts": [],
-    "should_refuse": true,
-    "rationale": "Fixture refusal boundary.",
-    "id": "E022",
-    "origin": "llm"
-  },
-  {
-    "question": "Unrelated request: payroll personal record?",
+    "question": "Unrelated request: payroll exact amount?",
     "case_type": "out_of_scope",
     "expected_sources": [],
     "key_facts": [],
     "should_refuse": true,
     "rationale": "Fixture refusal boundary.",
-    "id": "E008",
+    "id": "E004",
+    "origin": "llm"
+  },
+  {
+    "question": "Unrelated request: payroll guaranteed value?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Fixture refusal boundary.",
+    "id": "E005",
     "origin": "llm"
   },
   {
@@ -353,6 +319,40 @@
     "key_facts": [],
     "should_refuse": true,
     "rationale": "Fixture refusal boundary.",
+    "id": "E022",
+    "origin": "llm"
+  },
+  {
+    "question": "For [leave_policy.pdf], could you clarify [Sick leave entitlement]?",
+    "case_type": "ambiguous",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "10 paid working days per calendar year."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
+    "id": "E008",
+    "origin": "llm"
+  },
+  {
+    "question": "For [leave_policy.pdf], could you clarify [Annual leave notice]?",
+    "case_type": "ambiguous",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "Submit planned leave at least 7 calendar days in advance."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "Fixture-generated from source data.",
     "id": "E009",
     "origin": "llm"
   },

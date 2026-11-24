@@ -60,7 +60,7 @@ def build(brief,docs,run_dir,cfg,auto=True,checkpoint=False,llm=None,backend='Ol
             if not complete or len(cases)<20:
                 state=RunState(status='incomplete',reason='Insufficient validated eval cases or missing required case types; agent is not certified.');stop=state.reason
             else:
-                print('[5–7/9] Runner, judge, optimization (max 3 rounds)',flush=True)
+                print('[5–7/9] Runner, judge, optimization (baseline + max 3 patches)',flush=True)
                 selected,results,history,stop=optimize(initial,cases,corpus,llm,save,log,progress=emit)
                 if results and len(results)==len(cases):
                     agent=selected;save('agent_final.json',agent);save('results_final.json',results)

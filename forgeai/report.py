@@ -13,7 +13,7 @@ def breakdown(results, label):
     for name,rs in groups.items():lines.append('| '+name+' | '+str(len(rs))+' | '+ ' | '.join(f'{sum(getattr(r,k) for r in rs)}/{len(rs)}' for k in ('passed','grounded','correct','correctly_refused'))+' |')
     return '\n'.join(lines)+'\n'
 def log_text(history):
-    lines=['# Iteration log','Baseline counts as round 1; at most three evaluation rounds. Equal or lower scores trigger rollback.']
+    lines=['# Iteration log','Baseline v0 plus at most three targeted optimization attempts. Equal or lower scores trigger rollback; another failure category may be tried.']
     for h in history:
         lines.extend([f"\n## Round {h['iteration']} / agent_v{h['iteration']}",f"Before: {pct(h['score_before'])}; after: {pct(h['score_after'])}; accepted: {h['accepted']}; cases: {h['evaluated']}/{h['total']}"])
         lines.extend('- '+r for r in h['reasons'])
@@ -55,10 +55,10 @@ def write_report(path,req,agent,cases,results,history,round_results,stats,state,
     lines+=['\n## Evaluation generation audit']+(['- '+d for d in diagnostics] or ['No audit messages.'])
     lines+=['\n## Budget used','```json',json.dumps(stats,indent=2),'```','\n## Known limitations',
       '- Small local models can misread scope, output malformed JSON, miss paraphrases, or approve weak tests. Schema validity is not semantic correctness.',
-      '- Literal facts and fuzzy matching can penalize valid paraphrases; numeric checks are intentionally conservative and may reject legitimate calculations or conversions.',
+      '- Literal facts and fuzzy matching can penalize valid paraphrases; numeric checks are intentionally conservative and may reject legitimate rounding or conversions; successful tool result numbers are recognized.',
       '- Refusals and citations are syntactically guarded, not formally proven. LLM prompt injection defenses and heuristic tool authorization are not a security sandbox.',
       '- Retrieval thresholds are heuristic, not calibrated probabilities. Scanned PDFs require external OCR; large corpora are bounded by configured limits.',
-      '- Tools are read-only, with a fixed weather endpoint; tool-derived answers are not fully assessed by the document-centric judge.',
+      '- Tools are read-only, with a fixed weather endpoint; tool results are passed to both judges, but successful execution does not prove that the chosen operands or tool invocation were correct. Document-only evals do not fully exercise derived calculations.',
       '- The optimization set is reused for patch selection, but never inserted into agent retrieval or system prompt. An external held-out regression set is recommended.',
       '- Ollama token counts may be estimated for missing metrics/failed calls; network and model scheduling can overshoot a wall-clock deadline. Confidence is not calibrated.']
     if agent:lines+=['\n## Final agent definition','```json',agent.model_dump_json(indent=2),'```']
