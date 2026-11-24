@@ -1,0 +1,83 @@
+# ForgeAI — the agent factory
+
+A local, document-grounded agent builder for unseen briefs. Python 3.11+, Ollama, Pydantic v2, BM25 + NumPy cosine. No agent framework or cloud API required.
+
+**Verification status:** the two committed `runs/fixture_*` directories are full **scripted-transport integration runs**, not actual Ollama model results. Ollama and model downloads were unavailable in the build environment. `runs/live_attempt_*` records the actual failed attempts. Run both live commands below before submission; do not represent fixture scores as model quality.
+
+## Setup (Windows PowerShell)
+
+Install [Ollama](https://ollama.com/download) and Python 3.11+. Open a terminal in this directory.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+ollama pull qwen2.5:3b
+ollama pull llama3.2:3b
+ollama pull nomic-embed-text
+ollama list
+```
+
+Keep Ollama running (desktop app or `ollama serve` in a separate terminal). On Linux/macOS use `python3 -m venv .venv` and `source .venv/bin/activate`. On a RAM-constrained machine, set `judge_model` to the generation model in `config.yaml`; this sacrifices judge independence and is reported. Configure model names, timeout, context, eval count and budgets in that file.
+
+## One-command demo runs
+
+```sh
+python -m forgeai.cli build --brief-file demos/hr/brief.txt --docs demos/hr/documents --auto --run-name hr_live
+python -m forgeai.cli build --brief-file demos/procurement/brief.txt --docs demos/procurement/documents --auto --run-name procurement_live
+```
+
+Run names must be new. Each build snapshots loaded docs into its run directory for portable replay. Use only the actual document folder as `--docs`, not the repo or run directory. Unsupported or unreadable files are logged. Exit code 0 = complete evaluation and a selected definition; 2 = halted/incomplete. A complete evaluation is not a guarantee of quality.
+
+## Unseen input and agent runner
+
+```sh
+python -m forgeai.cli build --brief "Answer calibration and warranty questions for technicians." --docs ./my_docs --auto --run-name review
+python -m forgeai.runner --agent runs/review/agent_final.json
+python -m forgeai.runner --agent runs/review/agent_final.json --question "What is the calibration interval?"
+```
+
+Omit `--auto` for up to five questions in an interactive terminal. Add `--checkpoint` to allow requirements editing before grounding. Redirected stdin uses automatic defaults. `--config path.yaml` overrides defaults. `--docs` in the runner can replace the snapshot. `/quit` exits.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Brief and documents] --> B[Intake]
+    B --> C[Groundability]
+    C -->|Mostly unsupported| H[Halt and report]
+    C --> D[Agent definition]
+    C --> E[Independent eval generation and validation]
+    D --> F[Generic runner]
+    E --> F
+    F --> G[Deterministic plus LLM judge]
+    G --> I[Failure classification and targeted patch]
+    I -->|Strict improvement; max three rounds total| F
+    G --> J[Selected definition and quality report]
+    I -->|No improvement or budget| J
+```
+
+- **Retrieval:** file/page/row identifiers, overlapping chunks, BM25 for exact identifiers and cosine for semantic similarity, bounded score threshold. `rank_bm25` is preferred; an in-tree BM25 fallback permits offline smoke tests. Embeddings always use configured Ollama in production.
+- **Trust boundaries:** JSON schema is passed to Ollama and validated with Pydantic. Initial attempt + up to 3 retries with error feedback; token/latency log. Tool selection requires an independently matched literal brief phrase. Runtime tools have strict arguments and an allowlist. No arbitrary HTTP endpoints or Python `eval`.
+- **Evaluation:** at least 20 generated cases across answerable, refusal, ambiguous, multi-doc and near-miss types (multi-doc impossible for one file). Exact normalized quotes, source validation, deduplication and independent semantic check. The agent sees only the current question, never the gold answer or test set. The optimizer sees aggregate failure types, not gold facts.
+- **Judge:** literal/fuzzy fact matching, numeric and citation checks, refusal detection and a concise independent LLM rubric. Single-response judging avoids pairwise position bias; seeded evidence shuffle and strict agreement are conservative. Disagreement and missing verdicts are reported.
+- **Optimization:** baseline plus up to two targeted patch rounds (three evaluations total). Reject equal or worse scores; preserve a prior complete best when budget interrupts. No full regeneration. Budgets include embedding calls; unavailable token counts are estimated.
+
+## Run artifacts
+
+`requirements.json`, `coverage.md`, `agent_v*.json`, `evalset.json`, `results_iter*.json`, `iteration_history.json`, `iteration_log.md`, `scorecard.md`, `agent_final.json`, `results_final.json`, `report.md`, `budget.json`, `llm_calls.jsonl`, `state.json`, `documents/`. Incomplete runs preserve available artifacts, with no fabricated final agent or scores. Synthesis prompts and reproducible fictional demo corpus are committed in `prompts/` and `demos/`.
+
+## Tests and optional UI / regression
+
+```sh
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+streamlit run app.py
+python -m forgeai.cli regression --agent runs/review/agent_final.json --evalset runs/review/evalset.json --docs ./updated_docs --out runs/regression_1
+```
+
+UI is for trusted local users only. Regression identifies stale gold facts separately. `python -m tests.run_fixture_demos` reproduces test-only artifacts (remove or rename the existing fixture run folders first). The fixture backend is isolated in tests, unavailable from the production CLI.
+
+## Known limitations
+
+Real small-model quality, unseen-brief success rate and latency remain unmeasured in this environment. Eval generation can run out of valid cases and halt; thresholds and tool authorization are heuristic; exact facts can penalize paraphrases; computed answers are not fully assessed by document-only evals; scanned PDFs require OCR outside this project. The optimized eval set is not a held-out benchmark. Prompt injection defenses are not a formal sandbox. Token estimates and wall-clock deadlines are best effort. No live hosting, prompt tournament or human-baseline claims.

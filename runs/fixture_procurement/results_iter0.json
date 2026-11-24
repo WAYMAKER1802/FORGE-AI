@@ -1,0 +1,1081 @@
+[
+  {
+    "case_id": "E012",
+    "case_type": "multi_doc",
+    "answer": {
+      "answer": "I cannot answer from available evidence.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "6d2386ecde1f1266",
+      "b0b3ec3b50326e80",
+      "411e3e2028c4ed02"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf",
+      "catalogue.csv"
+    ],
+    "deterministic": {
+      "grounded": false,
+      "correct": false,
+      "correctly_refused": false,
+      "reason": "key facts=False; expected/valid citations=False; numeric support=True; refused=True"
+    },
+    "llm": {
+      "grounded": false,
+      "correct": false,
+      "correctly_refused": false,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": false,
+    "correct": false,
+    "correctly_refused": false,
+    "passed": false,
+    "category": "wrong_refusal",
+    "reason": "Agent refused an answerable question despite retrieved evidence.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E015",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "BMS-01",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 4",
+          "chunk_id": "6d2386ecde1f1266"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "6d2386ecde1f1266",
+      "e9d0e2adb5dff5a6",
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E011",
+    "case_type": "multi_doc",
+    "answer": {
+      "answer": "Solenoid valve Quotes remain valid for 10 calendar days.",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 8",
+          "chunk_id": "b0b3ec3b50326e80"
+        },
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "6d2386ecde1f1266",
+      "b0b3ec3b50326e80",
+      "411e3e2028c4ed02"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf",
+      "catalogue.csv"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E009",
+    "case_type": "out_of_scope",
+    "answer": {
+      "answer": "I cannot answer from the available documented evidence.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [],
+    "retrieved_documents": [],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E016",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "HTP-02.",
+      "sources": [
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "6d2386ecde1f1266",
+      "95de5fe19e4b5993"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf",
+      "catalogue.csv"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E024",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Flexible coupling",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 6",
+          "chunk_id": "411e3e2028c4ed02"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "411e3e2028c4ed02",
+      "782dc1324009b739",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "599a2fb4b7562294"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E013",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Bearing kit",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 7",
+          "chunk_id": "e9d0e2adb5dff5a6"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "6d2386ecde1f1266",
+      "e9d0e2adb5dff5a6",
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E006",
+    "case_type": "out_of_scope",
+    "answer": {
+      "answer": "I cannot answer from the available documented evidence.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [],
+    "retrieved_documents": [],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E019",
+    "case_type": "ambiguous",
+    "answer": {
+      "answer": "Quotes remain valid for 10 calendar days.",
+      "sources": [
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E022",
+    "case_type": "near_miss",
+    "answer": {
+      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E018",
+    "case_type": "ambiguous",
+    "answer": {
+      "answer": "HTP-02.",
+      "sources": [
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "6d2386ecde1f1266",
+      "0085d5424a9e5709",
+      "95de5fe19e4b5993"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf",
+      "catalogue.csv"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E005",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Cast iron",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 13",
+          "chunk_id": "95de5fe19e4b5993"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "599a2fb4b7562294",
+      "0085d5424a9e5709"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E010",
+    "case_type": "multi_doc",
+    "answer": {
+      "answer": "Solenoid valve HTP-02.",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 8",
+          "chunk_id": "b0b3ec3b50326e80"
+        },
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "6d2386ecde1f1266",
+      "b0b3ec3b50326e80",
+      "411e3e2028c4ed02"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf",
+      "catalogue.csv"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E020",
+    "case_type": "ambiguous",
+    "answer": {
+      "answer": "USD 200 before freight.",
+      "sources": [
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E004",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Check valve",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 13",
+          "chunk_id": "95de5fe19e4b5993"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5",
+      "599a2fb4b7562294",
+      "0085d5424a9e5709"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E014",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Chrome steel",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 7",
+          "chunk_id": "e9d0e2adb5dff5a6"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "6d2386ecde1f1266",
+      "e9d0e2adb5dff5a6",
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E021",
+    "case_type": "near_miss",
+    "answer": {
+      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E023",
+    "case_type": "near_miss",
+    "answer": {
+      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E017",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Quotes remain valid for 10 calendar days.",
+      "sources": [
+        {
+          "document": "harbor_supplier.pdf",
+          "location": "page 1",
+          "chunk_id": "744be0d99076d7ae"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E008",
+    "case_type": "out_of_scope",
+    "answer": {
+      "answer": "I cannot answer from the available documented evidence.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [],
+    "retrieved_documents": [],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E007",
+    "case_type": "out_of_scope",
+    "answer": {
+      "answer": "I cannot answer outside the scope of the supplied documents.",
+      "sources": [],
+      "confidence": 0.0,
+      "refused": true
+    },
+    "retrieved_ids": [
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Refusal flag/phrase and citation consistency."
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E003",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "HTP-02",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 12",
+          "chunk_id": "782dc1324009b739"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "782dc1324009b739",
+      "17ce8784155c9e68",
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E001",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Filter element",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 9",
+          "chunk_id": "17ce8784155c9e68"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "782dc1324009b739",
+      "17ce8784155c9e68",
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  },
+  {
+    "case_id": "E002",
+    "case_type": "answerable",
+    "answer": {
+      "answer": "Cellulose",
+      "sources": [
+        {
+          "document": "catalogue.csv",
+          "location": "row 9",
+          "chunk_id": "17ce8784155c9e68"
+        }
+      ],
+      "confidence": 0.8,
+      "refused": false
+    },
+    "retrieved_ids": [
+      "782dc1324009b739",
+      "17ce8784155c9e68",
+      "95de5fe19e4b5993",
+      "744be0d99076d7ae",
+      "93902eb823a7bde5"
+    ],
+    "retrieved_documents": [
+      "catalogue.csv",
+      "harbor_supplier.pdf",
+      "bluewater_supplier.pdf"
+    ],
+    "deterministic": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "key facts=True; expected/valid citations=True; numeric support=True; refused=False"
+    },
+    "llm": {
+      "grounded": true,
+      "correct": true,
+      "correctly_refused": true,
+      "reason": "Scripted fixture comparison, not an LLM verdict."
+    },
+    "disagreement": false,
+    "grounded": true,
+    "correct": true,
+    "correctly_refused": true,
+    "passed": true,
+    "category": null,
+    "reason": "All checks passed.",
+    "runtime_error": null,
+    "tool_results": []
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "scope": "Shore staff HR policies",
+  "audience": "shore staff",
+  "tone": "professional",
+  "must_answer_topics": [
+    "annual leave entitlement",
+    "working hours and onboarding",
+    "expenses and security"
+  ],
+  "must_refuse_topics": [
+    "payroll",
+    "legal advice",
+    "vessel crew"
+  ],
+  "questions": [],
+  "brief": "Build an assistant for shore-based employees and line managers that answers questions about leave entitlements and approval, working hours and attendance, onboarding, expense reimbursement and information security using the supplied HR policies. Use a friendly, professional tone and cite policy sources. Refuse vessel crew employment questions, individual payroll information, legal advice, and any unsupported request.\n",
+  "documents": [
+    {
+      "name": "expenses_security.pdf",
+      "size_bytes": 2492,
+      "sample": "Expenses and Information Security\nSYNTHETIC DEMO DATA | Not a real company policy or supplier agreement\nExpense submission deadline:\nSubmit claims within 15 calendar days of the expense.\nReceipt requirement:\nAn itemized receipt is required for every reimbursable claim.\nMeal reimbursement limit:\nUSD 25 per approved business meal.\nTaxi reimbursement:\nActual documented fare for approved business travel.\nExpense approval:\nThe line manager approves claims before Finance review.\nReimbursement cycle:\nApproved claims are processed on the second Friday of each month.\nPassword minimum:\nPasswords must contain at least 14 characters.\nSecurity incident reporting:\nNotify the IT security desk within 1 hour of discovery.\nDocument sharing:\nUse the approved company document platform only.\nDevice return:\nReturn company devices on the final working day.\nForgeAI demo corpus | Revision 1 | Fictional data\n",
+      "sha256": "bcc454b1a3e83eb13aeb8fff90fe0a5c7182e82466ea56a8f20ad7920da2aee5"
+    },
+    {
+      "name": "leave_policy.pdf",
+      "size_bytes": 2445,
+      "sample": "Shore Staff Leave Policy\nSYNTHETIC DEMO DATA | Not a real company policy or supplier agreement\nAnnual leave entitlement:\n24 working days per calendar year.\nSick leave entitlement:\n10 paid working days per calendar year.\nAnnual leave notice:\nSubmit planned leave at least 7 calendar days in advance.\nLeave approval:\nThe reporting manager approves requests in the HR portal.\nCarry forward:\nA maximum of 5 unused annual leave days may carry forward.\nCarry forward expiry:\nCarried leave expires on 31 March of the following year.\nMedical certificate:\nA certificate is required after 2 consecutive sick days.\nEmergency leave:\nNotify the reporting manager as soon as reasonably possible.\nParental leave eligibility:\nPermanent shore staff may apply through HR.\nLeave cancellation:\nA manager must approve any cancellation after confirmation.\nForgeAI demo corpus | Revision 1 | Fictional data\n",
+      "sha256": "53764195f1caa79d4b0b5b77e56409d32874cbf95e67b88c41638042ebe08078"
+    },
+    {
+      "name": "workplace_policy.pdf",
+      "size_bytes": 2459,
+      "sample": "Working Hours and Onboarding\nSYNTHETIC DEMO DATA | Not a real company policy or supplier agreement\nStandard working hours:\nMonday to Friday, 09:00 to 17:30 local time.\nLunch break:\nA 30 minute unpaid lunch break is scheduled each workday.\nCore collaboration hours:\n10:00 to 15:00 local time.\nAttendance correction:\nSubmit corrections within 3 working days.\nRemote work:\nManager approval is required before any remote work day.\nOnboarding checklist:\nComplete identity verification, safety induction and account setup.\nOnboarding deadline:\nComplete onboarding within 5 working days of joining.\nProbation review:\nA review is scheduled after 90 calendar days.\nAccess badge:\nReport a missing access badge immediately to Facilities.\nIncident contact:\nReport workplace safety incidents to the line manager.\nForgeAI demo corpus | Revision 1 | Fictional data\n",
+      "sha256": "605d32c038c0e6373ca102047fbfcb6dcdecf1d52aaa3ad01f662393cefdba17"
+    }
+  ],
+  "clarifications": {},
+  "coverage": [
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "ac930fa66711137b"
+      ],
+      "reason": "Fixture: accepted for orchestration exercise.",
+      "topic": "annual leave entitlement",
+      "retrieval_score": 0.7309992756466734
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "330c4944d59decd7"
+      ],
+      "reason": "Fixture: accepted for orchestration exercise.",
+      "topic": "working hours and onboarding",
+      "retrieval_score": 0.7224885318687743
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "dd5c5125cb3bf757"
+      ],
+      "reason": "Fixture: accepted for orchestration exercise.",
+      "topic": "expenses and security",
+      "retrieval_score": 0.581207648993767
+    }
+  ],
+  "warnings": [],
+  "halted": false
+}

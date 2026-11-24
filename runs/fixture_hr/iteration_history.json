@@ -1,0 +1,34 @@
+[
+  {
+    "iteration": 0,
+    "score_before": null,
+    "score_after": 0.9583333333333334,
+    "evaluated": 24,
+    "total": 24,
+    "accepted": true,
+    "reasons": [
+      "Baseline"
+    ],
+    "targeted_failures": {},
+    "diff": "",
+    "error": null
+  },
+  {
+    "iteration": 1,
+    "score_before": 0.9583333333333334,
+    "score_after": 1.0,
+    "evaluated": 24,
+    "total": 24,
+    "accepted": true,
+    "reasons": [
+      "wrong_refusal: distinguish evidenced in-scope questions from near-miss or unsupported requests."
+    ],
+    "targeted_failures": {
+      "wrong_refusal": [
+        "E017"
+      ]
+    },
+    "diff": "--- v0\n+++ v1\n@@ -11,8 +11,8 @@\n     \"min_score\": 0.1\n   },\n   \"tools\": [],\n-  \"refusal_policy\": \"Refuse unsupported or out-of-scope requests without inventing facts.\",\n-  \"version\": 0,\n+  \"refusal_policy\": \"Refuse unsupported or out-of-scope requests without inventing facts.\\nFor an in-scope request with direct supporting evidence, answer the supported portion instead of refusing solely because other details are missing.\",\n+  \"version\": 1,\n   \"docs_path\": \"documents\",\n   \"scope\": \"Shore staff HR policies\",\n   \"audience\": \"shore staff\",",
+    "error": null
+  }
+]

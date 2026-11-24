@@ -1,0 +1,9 @@
+{
+  "tokens": 72509,
+  "elapsed_seconds": 0.304,
+  "calls": 152,
+  "failed_calls": 0,
+  "estimated_token_calls": 0,
+  "token_budget": 600000,
+  "seconds_budget": 7200.0
+}

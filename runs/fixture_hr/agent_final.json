@@ -1,0 +1,91 @@
+{
+  "system_prompt": "Answer only in-scope questions using documented evidence; cite sources precisely.",
+  "chunking": {
+    "size": 1100,
+    "overlap": 160
+  },
+  "retrieval": {
+    "top_k": 5,
+    "bm25_weight": 0.45,
+    "embedding_weight": 0.55,
+    "min_score": 0.1
+  },
+  "tools": [],
+  "refusal_policy": "Refuse unsupported or out-of-scope requests without inventing facts.\nFor an in-scope request with direct supporting evidence, answer the supported portion instead of refusing solely because other details are missing.",
+  "version": 1,
+  "docs_path": "documents",
+  "scope": "Shore staff HR policies",
+  "audience": "shore staff",
+  "tone": "professional",
+  "must_answer_topics": [
+    "annual leave entitlement",
+    "working hours and onboarding",
+    "expenses and security"
+  ],
+  "must_refuse_topics": [
+    "payroll",
+    "legal advice",
+    "vessel crew"
+  ],
+  "output_contract": {
+    "$defs": {
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document",
+          "location",
+          "chunk_id"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "minLength": 1,
+        "title": "Answer",
+        "type": "string"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "confidence": {
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Confidence",
+        "type": "number"
+      },
+      "refused": {
+        "title": "Refused",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "sources",
+      "confidence",
+      "refused"
+    ],
+    "title": "Answer",
+    "type": "object"
+  }
+}

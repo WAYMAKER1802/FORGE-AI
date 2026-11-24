@@ -1,0 +1,1 @@
+Propose ONE short targeted instruction to improve the existing system prompt for the provided failure category. Do not rewrite the whole prompt, weaken scope, invent facts or mention individual test answers. Focus on evidence extraction, complete answers and output format. Return clause only in JSON.
