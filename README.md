@@ -30,7 +30,7 @@
 </a>
 
 <p>
-  <sub><b>Auto-playing highlight loop</b> · Watch the full <a href="./demo_recording.mp4"><b>4m 56s HD screen recording (demo_recording.mp4)</b></a> covering Groundability Halt (<code>trap_live</code>), HR Policy Q&A + Refusal, and Ship-Spares Procurement (<code>csv_lookup</code> + <code>calculator</code> computing <code>USD 144</code>).</sub>
+  <sub><b>Auto-playing highlight loop</b> · Watch the full <a href="./demo_recording.mp4"><b>4m 56s Streamlit walkthrough (demo_recording.mp4)</b></a> or the <a href="./showcase/out/showcase.mp4"><b>30s 60fps Remotion motion showcase (showcase/out/showcase.mp4)</b></a>. Run <code>cd showcase &amp;&amp; npm install &amp;&amp; npm run dev</code> to scrub scenes interactively.</sub>
 </p>
 
 </div>
