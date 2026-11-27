@@ -1,0 +1,64 @@
+<svg viewBox="0 0 1200 400" width="1200" height="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FORGE-AI Static Hero Banner">
+  <defs>
+    <linearGradient id="hs-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050910"/>
+      <stop offset="55%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#090D1A"/>
+    </linearGradient>
+    <linearGradient id="hs-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="hs-glow" cx="22%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050910" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="400" rx="20" fill="url(#hs-bg)" stroke="#1E293B" stroke-width="2"/>
+  <rect width="1200" height="400" rx="20" fill="url(#hs-glow)"/>
+
+  <!-- Subtle circuit traces -->
+  <g stroke="#1E293B" stroke-width="1.4" fill="none">
+    <path d="M40 90 H160 L195 125 H260"/>
+    <path d="M40 310 H155 L190 275 H255"/>
+    <path d="M880 75 H1080 L1115 110 H1165"/>
+    <path d="M860 330 H1065 L1100 295 H1165"/>
+  </g>
+  <g fill="#22D3EE" opacity="0.65">
+    <circle cx="40" cy="90" r="3"/><circle cx="260" cy="125" r="3"/>
+    <circle cx="1165" cy="110" r="3"/><circle cx="1165" cy="295" r="3"/>
+  </g>
+
+  <!-- Left geometric processor core -->
+  <g transform="translate(230,200)">
+    <circle r="118" fill="none" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="8 6"/>
+    <circle r="94" fill="none" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="14 8"/>
+    <circle r="76" fill="none" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.5"/>
+    <polygon points="0,-60 52,-30 52,30 0,60 -52,30 -52,-30" fill="#0B1120" stroke="url(#hs-accent)" stroke-width="3.2"/>
+    <path d="M-20,-26 H22 V-15 H-7 V-4 H15 V7 H-7 V28 H-20 Z" fill="url(#hs-accent)"/>
+    <circle cx="0" cy="-60" r="4" fill="#22D3EE"/>
+    <circle cx="52" cy="-30" r="4" fill="#3B82F6"/>
+    <circle cx="52" cy="30" r="4" fill="#8B5CF6"/>
+    <circle cx="0" cy="60" r="4" fill="#10B981"/>
+    <circle cx="-52" cy="30" r="4" fill="#3B82F6"/>
+    <circle cx="-52" cy="-30" r="4" fill="#22D3EE"/>
+  </g>
+
+  <!-- Right typography -->
+  <text x="410" y="138" font-family="Segoe UI, Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="3.5" fill="#22D3EE">
+    AUTONOMOUS AGENT ENGINEERING FRAMEWORK
+  </text>
+  <text x="410" y="214" font-family="Segoe UI, Inter, sans-serif" font-size="74" font-weight="800" letter-spacing="2" fill="#F8FAFC">
+    FORGE-AI
+  </text>
+  <rect x="410" y="232" width="420" height="3" rx="1.5" fill="url(#hs-accent)"/>
+  <text x="410" y="274" font-family="Segoe UI, Inter, sans-serif" font-size="24" font-weight="500" fill="#CBD5E1">
+    From Raw Requirements to Evaluated AI Agents.
+  </text>
+  <text x="410" y="318" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="2.2" fill="#8B5CF6">
+    BUILD. EVALUATE. OPTIMIZE. FORGE.
+  </text>
+</svg>

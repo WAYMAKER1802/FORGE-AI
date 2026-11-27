@@ -1,0 +1,100 @@
+<svg viewBox="0 0 1120 620" width="1120" height="620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FORGE-AI Static System Architecture Diagram">
+  <defs>
+    <linearGradient id="ar-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050910"/>
+      <stop offset="100%" stop-color="#0B1120"/>
+    </linearGradient>
+    <marker id="ar-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="ar-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="ar-arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="ar-arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8B5CF6"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" rx="18" fill="url(#ar-bg)" stroke="#1E293B" stroke-width="2"/>
+  <text x="40" y="42" font-family="Consolas, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#22D3EE">
+    VERIFIED SYSTEM ARCHITECTURE · FORGEAI PIPELINE
+  </text>
+
+  <!-- Row 1: Brief -> Intake -> Groundability -> Halt branch -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="40" y="72" width="210" height="72" rx="12" fill="#111827" stroke="#3B82F6" stroke-width="1.8"/>
+    <text x="145" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">User Brief + Docs</text>
+    <text x="145" y="124" text-anchor="middle" font-size="12" fill="#94A3B8">PDF, TXT/MD, CSV, DOCX</text>
+
+    <rect x="295" y="72" width="220" height="72" rx="12" fill="#111827" stroke="#22D3EE" stroke-width="1.8"/>
+    <text x="405" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">1. Requirement Intake</text>
+    <text x="405" y="124" text-anchor="middle" font-size="12" fill="#94A3B8">&lt;=5 questions or --auto</text>
+
+    <rect x="560" y="72" width="245" height="72" rx="12" fill="#111827" stroke="#22D3EE" stroke-width="2"/>
+    <text x="682" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">2. Groundability Guard</text>
+    <text x="682" y="124" text-anchor="middle" font-size="12" fill="#94A3B8">Retrieval + LLM evidence check</text>
+
+    <rect x="860" y="72" width="220" height="72" rx="12" fill="#1C140A" stroke="#F59E0B" stroke-width="1.8"/>
+    <text x="970" y="102" text-anchor="middle" font-size="15" font-weight="700" fill="#F59E0B">Early Halt (Exit 2)</text>
+    <text x="970" y="124" text-anchor="middle" font-size="12" fill="#FCD34D">Unsupported brief blocked</text>
+  </g>
+
+  <line x1="250" y1="108" x2="293" y2="108" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+  <line x1="515" y1="108" x2="558" y2="108" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+  <line x1="805" y1="108" x2="858" y2="108" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar-arrow-amber)"/>
+
+  <!-- Row 2: Generator + EvalGen -> Generic Runner (Hybrid + Tools) -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="130" y="215" width="290" height="84" rx="12" fill="#111827" stroke="#8B5CF6" stroke-width="1.8"/>
+    <text x="275" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">3. Agent Generator</text>
+    <text x="275" y="268" text-anchor="middle" font-size="12" fill="#94A3B8">Prompt, retrieval params, justified tools</text>
+    <text x="275" y="286" text-anchor="middle" font-size="11" fill="#A78BFA">Verifies literal brief capability quotes</text>
+
+    <rect x="465" y="215" width="320" height="84" rx="12" fill="#111827" stroke="#8B5CF6" stroke-width="1.8"/>
+    <text x="625" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">4. Eval Generator (Zero Leakage)</text>
+    <text x="625" y="268" text-anchor="middle" font-size="12" fill="#94A3B8">&gt;=20 cases · literal quote &amp; refusal checks</text>
+    <text x="625" y="286" text-anchor="middle" font-size="11" fill="#A78BFA">Never exposed to agent prompt or index</text>
+  </g>
+
+  <path d="M 682 144 V 180 H 275 V 213" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+  <path d="M 682 144 V 180 H 625 V 213" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+
+  <!-- Row 3: Generic Runner + Retrieval + Tools -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="190" y="362" width="540" height="86" rx="14" fill="#0F172A" stroke="#3B82F6" stroke-width="2"/>
+    <text x="460" y="392" text-anchor="middle" font-size="16" font-weight="700" fill="#F8FAFC">5. Generic Agent Runner</text>
+    <text x="460" y="415" text-anchor="middle" font-size="12.5" fill="#CBD5E1">Hybrid BM25 + Ollama Embeddings (nomic-embed-text) + Authorized Tools</text>
+    <text x="460" y="434" text-anchor="middle" font-size="11.5" fill="#60A5FA">csv_lookup · calculator (AST-safe) · http_api · current_date · Strict Answer Schema</text>
+  </g>
+
+  <path d="M 275 299 V 332 H 370 V 360" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+  <path d="M 625 299 V 332 H 550 V 360" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+
+  <!-- Row 4: Dual Judge -> Critic/Optimizer -> Accept/Rollback -> Artifacts -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="40" y="505" width="320" height="84" rx="12" fill="#111827" stroke="#22D3EE" stroke-width="1.8"/>
+    <text x="200" y="535" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">6. Dual-Judge Evaluation</text>
+    <text x="200" y="556" text-anchor="middle" font-size="12" fill="#94A3B8">Deterministic checks + Cross-model LLM</text>
+    <text x="200" y="574" text-anchor="middle" font-size="11" fill="#22D3EE">Reports agreement &amp; disagreements</text>
+
+    <rect x="405" y="505" width="320" height="84" rx="12" fill="#111827" stroke="#8B5CF6" stroke-width="1.8"/>
+    <text x="565" y="535" text-anchor="middle" font-size="15" font-weight="700" fill="#F8FAFC">7. Critic &amp; Targeted Optimizer</text>
+    <text x="565" y="556" text-anchor="middle" font-size="12" fill="#94A3B8">Max 3 iterations · strict improve or rollback</text>
+    <text x="565" y="574" text-anchor="middle" font-size="11" fill="#C4B5FD">retrieval_miss | prompt | hallucination | refusal</text>
+
+    <rect x="785" y="505" width="295" height="84" rx="12" fill="#06281E" stroke="#10B981" stroke-width="2"/>
+    <text x="932" y="535" text-anchor="middle" font-size="15" font-weight="700" fill="#34D399">8. Final Artifacts &amp; Report</text>
+    <text x="932" y="556" text-anchor="middle" font-size="12" fill="#A7F3D0">agent_final.json · scorecard.md · report.md</text>
+    <text x="932" y="574" text-anchor="middle" font-size="11" fill="#6EE7B7">Exit 0 (complete) or honest incomplete</text>
+  </g>
+
+  <path d="M 460 448 V 478 H 200 V 503" fill="none" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+  <line x1="360" y1="547" x2="403" y2="547" stroke="#22D3EE" stroke-width="2" marker-end="url(#ar-arrow-cyan)"/>
+  <line x1="725" y1="547" x2="783" y2="547" stroke="#10B981" stroke-width="2" marker-end="url(#ar-arrow-emerald)"/>
+  <!-- Optimizer feedback loop -->
+  <path d="M 725 524 H 756 V 405 H 732" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-arrow-violet)"/>
+  <text x="766" y="468" font-family="Consolas, monospace" font-size="11" fill="#C4B5FD">Targeted Patch Loop</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "brand": "FORGE-AI",
+  "subtitle": "AUTONOMOUS AGENT ENGINEERING FRAMEWORK",
+  "tagline": "From Raw Requirements to Evaluated AI Agents.",
+  "secondary": "BUILD. EVALUATE. OPTIMIZE. FORGE.",
+  "author": "Aviral Tyagi",
+  "github_user": "WAYMAKER1802",
+  "repo_url": "https://github.com/WAYMAKER1802/FORGE-AI",
+  "palette": {
+    "obsidian": "#050910",
+    "navy": "#0B1120",
+    "slate_panel": "#111827",
+    "border": "#1E293B",
+    "cyan": "#22D3EE",
+    "blue": "#3B82F6",
+    "violet": "#8B5CF6",
+    "emerald": "#10B981",
+    "amber": "#F59E0B",
+    "white": "#F8FAFC",
+    "muted": "#94A3B8"
+  }
+}
