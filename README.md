@@ -1,16 +1,54 @@
-# ForgeAI — Autonomous Agent Factory
+<div align="center">
 
-[![CI](https://github.com/WAYMAKER1802/FORGE-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/WAYMAKER1802/FORGE-AI/actions/workflows/ci.yml)
+<img src="./.github/assets/banner.svg" alt="ForgeAI Animated Pipeline Banner" width="100%"/>
 
-A local, document-grounded agent builder for unseen briefs and heterogeneous document folders. Built with Python 3.11+, local Ollama models (`qwen2.5:3b` generation, `llama3.2:3b` judge, `nomic-embed-text` embeddings), Pydantic v2 strict schemas, and hybrid BM25 + NumPy cosine retrieval — with zero heavy agent frameworks or cloud APIs.
+<br/>
 
-> **Walkthrough video:** [demo_recording.mp4](./demo_recording.mp4) (`4m 56s` live Streamlit UI + Ollama CLI/Chat demo across HR, trap halt, and procurement tool calls).
->
-> **Verification status:** **58 automated tests** pass (`pytest -q`, Python 3.13.14). Live Ollama (`0.40.18`) verified end-to-end on Intake, Groundability (`trap_live` halted cleanly exit `2` with `3/3` unsupported topics; `hr_live` `7/7` supported; `procurement_live` `9/9` supported), Agent Generation (`hr_live/agent_v0.json` tool-free; `procurement_live/agent_v0.json` with justified `csv_lookup` + `calculator`), live CLI Runner citations & calculations (`USD 144` for 3 `BW-101` seals), and Streamlit UI walkthrough. On local CPU, `hr_live` eval generation stopped at `13/21` cases under the 35-batch cap and `procurement_live` was paused at `11/21` before submission, while deterministic scripted runs (`runs/fixture_hr`, `runs/fixture_procurement`) exercise the full 24-case `v0 → v1` optimization loop offline. See [`TEST_RESULTS.txt`](./TEST_RESULTS.txt).
+<a href="https://github.com/WAYMAKER1802/FORGE-AI">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2600&pause=900&color=38BDF8&center=true&vCenter=true&width=760&lines=Autonomous+Document-Grounded+Agent+Factory;Hybrid+BM25+%2B+Ollama+Embedding+Cosine+Retrieval;Auto-Eval+Generation+%2B+Anti-Leakage+Guarantees;Cross-Model+Judge+%2B+Critic-Optimizer+Loop" alt="Typing SVG" />
+</a>
 
-## Setup (Windows PowerShell)
+<p>
+  <a href="https://github.com/WAYMAKER1802/FORGE-AI/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/WAYMAKER1802/FORGE-AI/ci.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI" alt="CI"/></a>
+  <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+"/>
+  <img src="https://img.shields.io/badge/Ollama-Local_3B-111827?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama"/>
+  <img src="https://img.shields.io/badge/Pydantic-v2-E92063?style=for-the-badge&logo=pydantic&logoColor=white" alt="Pydantic v2"/>
+  <img src="https://img.shields.io/badge/Streamlit-UI-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/Pytest-58_Passed-10B981?style=for-the-badge&logo=pytest&logoColor=white" alt="58 Tests Passing"/>
+</p>
 
-Install [Ollama](https://ollama.com/download) and Python 3.11+.
+<p>
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=python,github,git,githubactions,vscode,markdown" alt="Tech Stack"/>
+  </a>
+</p>
+
+<h3>🎬 Live Walkthrough Preview (Streamlit UI + Local Ollama)</h3>
+
+<a href="./demo_recording.mp4">
+  <img src="./.github/assets/demo.gif" alt="ForgeAI Live Demo Walkthrough" width="88%"/>
+</a>
+
+<p>
+  <sub><b>Auto-playing highlight loop</b> · Watch the full <a href="./demo_recording.mp4"><b>4m 56s HD screen recording (demo_recording.mp4)</b></a> covering Groundability Halt (<code>trap_live</code>), HR Policy Q&A + Refusal, and Ship-Spares Procurement (<code>csv_lookup</code> + <code>calculator</code> computing <code>USD 144</code>).</sub>
+</p>
+
+</div>
+
+---
+
+## ⚡ Quick Verification Snapshot
+
+- **Automated Test Suite:** `58 passed in 3.18s` (`pytest -q`, Python `3.13.14` locally + GitHub Actions CI on Python `3.11` & `3.13`).
+- **Live Local Ollama (`0.40.18`):** `qwen2.5:3b` (generation), `llama3.2:3b` (judge), `nomic-embed-text` (embeddings).
+  - **Groundability Guard (`trap_live`):** Clean halt (exit `2`, `3/3` unsupported topics blocked).
+  - **HR Policy Agent (`runs/hr_live/agent_v0.json`):** `7/7` supported topics, tool-free, cited `leave_policy.pdf` (`24 working days`).
+  - **Ship-Spares Agent (`runs/procurement_live/agent_v0.json`):** `9/9` supported topics, justified `csv_lookup` + `calculator`, computed `USD 144` citing `catalogue.csv`.
+- **Honest Scope:** On local CPU, `hr_live` eval generation stopped at `13/21` cases under the 35-batch cap and `procurement_live` was paused at `11/21` cases before submission; scripted integration runs (`runs/fixture_hr`, `runs/fixture_procurement`) verify the full 24-case `v0 → v1` optimization loop offline. See [`TEST_RESULTS.txt`](./TEST_RESULTS.txt).
+
+---
+
+## 🛠️ Setup (Windows PowerShell)
 
 ```powershell
 py -3.11 -m venv .venv
@@ -22,72 +60,94 @@ ollama pull llama3.2:3b
 ollama pull nomic-embed-text
 ```
 
-On Linux/macOS use `python3 -m venv .venv` and `source .venv/bin/activate`. Model names, timeouts, budgets, and eval counts are configurable in `config.yaml`.
+> Linux/macOS: `python3 -m venv .venv && source .venv/bin/activate`. Model names, budgets, and eval counts live in `config.yaml`.
 
-## One-Command Demo Runs & Unseen Inputs
+---
+
+## 🚀 One-Command Demo Runs & Unseen Inputs
 
 ```powershell
-# Unattended builds on the two contrasting demos + ungroundable trap
+# Unattended builds on contrasting corpora + ungroundable trap
 python -m forgeai.cli build --brief-file demos/hr/fixture_brief.txt --docs demos/hr/documents --auto --run-name hr_demo
 python -m forgeai.cli build --brief-file demos/procurement/brief.txt --docs demos/procurement/documents --auto --run-name procurement_demo
 python -m forgeai.cli build --brief-file demos/trap/brief.txt --docs demos/hr/documents --auto --run-name trap_demo
 
-# Full preflight + live verification script
+# Preflight + end-to-end live verifier
 python scripts/verify_live.py --archive-incomplete
 
-# Build on any unseen brief & folder, then run interactively
+# Build on any unseen brief & corpus, then chat via CLI or Streamlit UI
 python -m forgeai.cli build --brief "Answer calibration and warranty questions for technicians." --docs ./my_docs --auto --run-name review
-python -m forgeai.runner --agent runs/review/agent_final.json
 python -m forgeai.runner --agent runs/review/agent_final.json --question "What is the calibration interval?"
-
-# Streamlit UI (Build / Results / Chat) and Regression Check
 streamlit run app.py
-python -m forgeai.cli regression --agent runs/review/agent_final.json --evalset runs/review/evalset.json --docs ./updated_docs --out runs/regression_1
 ```
 
-Omit `--auto` for interactive clarification (max 5 questions); add `--checkpoint` to approve/edit `requirements.json` before grounding. Exit code `0` = certified build; `2` = halted (ungroundable) or incomplete.
+<details>
+<summary><b>More CLI flags & regression checks</b></summary>
 
-## Architecture
+- Omit `--auto` for interactive clarification (up to 5 questions); pass `--checkpoint` to approve/edit `requirements.json` before grounding.
+- Exit code `0` = certified build with `agent_final.json`; `2` = halted (ungroundable) or incomplete.
+- Run document-update regression check:
+  `python -m forgeai.cli regression --agent runs/review/agent_final.json --evalset runs/review/evalset.json --docs ./updated_docs --out runs/regression_1`
+
+</details>
+
+---
+
+## 🧠 Architecture
 
 ```mermaid
 flowchart TD
-    A[Brief and documents] --> B[1. Intake: <=5 questions / --auto]
+    A[Brief & Documents] --> B[1. Intake: <=5 questions / --auto]
     B --> C[2. Groundability Guard: retrieval + LLM check]
-    C -->|Mostly unsupported| H[Halt cleanly and report gaps]
+    C -->|Mostly unsupported| H[Halt cleanly & report gaps]
     C --> D[3. Agent Generator: prompt, params, justified tools]
     C --> E[4. Eval Generator: >=20 validated cases, zero leakage]
-    D --> F[Runner + Hybrid BM25/Cosine + Tools]
+    D --> F[Generic Runner + Hybrid BM25/Cosine + Tools]
     E --> F
     F --> G[5. Dual Judge: deterministic + cross-model LLM]
     G --> I[6. Critic-Optimizer: max 3 targeted patches + rollback]
-    I -->|Strict improvement| F
+    I -->|Strict score improvement| F
     G --> J[7. Honest Report + 8. Runnable agent_final.json]
     I -->|Plateau or budget limit| J
 ```
 
-## Design Decisions
+---
 
-- **Why hybrid BM25 + embedding retrieval:** Exact part numbers (`BW-101`), error codes, and SKU IDs fail dense semantic similarity alone, while paraphrased policy questions (`"annual time off"`) miss pure keyword matching. Combining normalized `rank_bm25` lexical scores with Ollama `nomic-embed-text` NumPy cosine scores resolves both modes without external vector database infrastructure. Diverse document selection prevents multi-row CSVs from crowding out short PDF policy files.
-- **How judge biases are handled:** Evaluation avoids pairwise position bias by judging single responses against an explicit rubric (`reason` before boolean verdicts, deterministic refusal parity combined with cross-model grounding/correctness). Evidence chunks are stably shuffled with a per-case seed, answer length is ignored, deterministic numeric/citation/key-fact checks run alongside the separate judge model (`llama3.2:3b` vs agent `qwen2.5:3b`), and every disagreement is surfaced in `report.md`.
-- **Tool trust boundaries & anti-leakage:** `generator.py` independently authorizes tools against positive capabilities and literal quotes in the brief while rejecting negated/unjustified tools (e.g., HR never receives `http_api` or `calculator`). The generated test set (`evalset.json`) is strictly isolated from agent prompts, retrieval, and patch inputs.
-- **CPU latency optimization:** `optimizer.py` batches all agent inference (`runner.ask`) across cases before batching all judge evaluations (`judge`), avoiding repeated multi-gigabyte 3B model reloads inside Ollama on CPU-only laptops.
+## 🔬 Design Decisions
 
-## Demo & Artifacts Overview
+| Area | Decision & Why |
+|---|---|
+| **Hybrid BM25 + Embedding Retrieval** | Exact SKU IDs (`BW-101`) and policy numbers fail dense cosine search alone, while paraphrased queries (`"annual time off"`) miss pure BM25. Normalized `rank_bm25` + `nomic-embed-text` cosine resolves both with zero vector DB overhead, and diverse-doc selection stops multi-row CSVs from crowding out PDFs. |
+| **Judge Bias Defenses** | Single-response scoring avoids pairwise position bias; evidence chunks are shuffled with deterministic per-case seeds; answer length is ignored; deterministic numeric/citation/key-fact checks combine conservatively with a separate judge model (`llama3.2:3b` vs agent `qwen2.5:3b`), surfacing all disagreements in `report.md`. |
+| **Tool Guardrails & Anti-Leakage** | Tools are authorized independently from positive brief capabilities + literal quotes while blocking negated/unjustified tools (`hr_live` gets `tools=[]`). `evalset.json` is never exposed to retrieval, system prompts, or optimizer patch payloads. |
+| **CPU Batching** | `optimizer.py` runs all case inference (`qwen2.5:3b`) before all judge passes (`llama3.2:3b`) to eliminate repeated multi-GB model reloads on CPU laptops. |
 
-| Run | Domain | Tools Selected | Status / Outcome | Artifact |
+---
+
+## 📊 Demo Runs & Artifacts
+
+| Run | Domain | Tools | Outcome | Report / Artifact |
 |---|---|---|---|---|
-| `runs/trap_live` | HR docs + stock/medical trap brief | None | **Halted (exit 2)** — 3/3 unsupported caught | [report.md](./runs/trap_live/report.md) |
-| `runs/hr_live` | HR policy PDFs (`fixture_brief.txt`) | None | **Live partial** — 7/7 supported, CLI runner cited `leave_policy.pdf` (`24 working days`) | [report.md](./runs/hr_live/report.md) |
-| `runs/procurement_live` | Spares CSV + supplier PDFs | `csv_lookup`, `calculator` | **Live partial** — 9/9 supported, CLI runner computed `USD 144` citing `catalogue.csv` | [agent_v0.json](./runs/procurement_live/agent_v0.json) |
+| `runs/trap_live` | HR PDFs + ungroundable brief | None | **Halted (exit 2)** — 3/3 unsupported blocked | [report.md](./runs/trap_live/report.md) |
+| `runs/hr_live` | HR policy PDFs (`fixture_brief.txt`) | None | **Live partial** — 7/7 supported, CLI cited `leave_policy.pdf` (`24 working days`) | [report.md](./runs/hr_live/report.md) |
+| `runs/procurement_live` | Spares CSV + supplier PDFs | `csv_lookup`, `calculator` | **Live partial** — 9/9 supported, CLI computed `USD 144` citing `catalogue.csv` | [agent_v0.json](./runs/procurement_live/agent_v0.json) |
 | `runs/fixture_hr` | HR scripted integration | None | **Scripted fixture (`TEST FIXTURE ONLY`)** — 23/24 → 24/24 | [report.md](./runs/fixture_hr/report.md) |
 | `runs/fixture_procurement` | Procurement scripted integration | `csv_lookup`, `calculator` | **Scripted fixture (`TEST FIXTURE ONLY`)** — 23/24 → 24/24 | [report.md](./runs/fixture_procurement/report.md) |
 
-## Repo Layout
+---
 
-`forgeai/` (pipeline stages, hybrid retrieval, schemas, LLM wrapper, generic runner, tool registry `tools/`), `prompts/` (all committed system, eval-gen, judge, patch, and corpus synthesis prompts), `demos/` (`hr/`, `procurement/`, `procurement_suppliers/`, `trap/`), `runs/` (committed demo & live run artifacts), `tests/` (`58` pytest unit & integration tests), `scripts/` (`verify_live.py`), `app.py` (Streamlit UI).
+## 📁 Repo Layout
 
-## Known Limitations
+- `forgeai/` — Modular pipeline (`intake`, `groundability`, `generator`, `evalgen`, `judge`, `optimizer`, `report`, `runner`, `llm`, `retrieval`, `tools/`, `cli`)
+- `prompts/` — All committed prompt templates (`intake`, `coverage`, `generator`, `evalgen`, `eval_validate*`, `judge`, `classify`, `patch_*`, `synth_*`)
+- `demos/` & `runs/` — Contrasting HR, Ship-Spares Procurement, Supplier Variant & Trap corpora + generated artifacts
+- `tests/` — `58` pytest unit & integration tests (`python -m tests.run_fixture_demos`)
+- `app.py` — Streamlit UI (`Build`, `Results`, `Chat`)
 
-- Full 21–24 case live multi-iteration optimization runs take ~40–60 minutes per domain on CPU-only 3B models (`qwen2.5:3b` / `llama3.2:3b`); `hr_live` and `procurement_live` live scorecards require an uninterrupted full run (see `scripts/verify_live.py`).
-- Literal/fuzzy key-fact matching is conservative and can penalize valid paraphrases or unprinted unit conversions; derived calculations are checked against tool output numbers without proving chosen operand correctness.
-- Scanned PDFs require external OCR; prompt injection defenses and heuristic thresholds are guardrails rather than a formal security sandbox; `evalset.json` optimization is not an independent held-out benchmark.
+---
+
+## ⚠️ Known Limitations
+
+- Full 21–24 case live multi-iteration optimization runs take ~40–60 minutes per domain on CPU-only 3B models (`qwen2.5:3b` / `llama3.2:3b`); full live scorecards for `hr_live` and `procurement_live` require an uninterrupted full run (`python scripts/verify_live.py --archive-incomplete`).
+- Literal/fuzzy key-fact matching can penalize valid paraphrases; derived calculation checks verify output numbers against tool payloads without proving operand selection.
+- Scanned PDFs require external OCR; heuristic thresholds and injection filters are guardrails rather than a formal security sandbox; `evalset.json` is not an independent held-out benchmark.
