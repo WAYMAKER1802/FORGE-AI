@@ -598,28 +598,33 @@ def extract_real_demos() -> None:
     def convert(args: list[str], out_gif: Path) -> None:
         subprocess.run([ffmpeg, "-y", *args, str(out_gif)], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-    # 1. Streamlit full UI overview (0s -> 24s sped cleanly to ~8s)
-    convert(
-        ["-ss", "1", "-t", "23", "-i", str(video), "-vf", "setpts=0.35*PTS,fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96[p];[s1][p]paletteuse=dither=bayer"],
-        DEMOS / "streamlit-demo.gif",
-    )
-    # 2. Trap Groundability Guard Halted view (11.5s -> 19.5s)
-    convert(
-        ["-ss", "11.5", "-t", "7.5", "-i", str(video), "-vf", "setpts=0.65*PTS,fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=80[p];[s1][p]paletteuse=dither=bayer"],
-        DEMOS / "groundability-demo.gif",
-    )
-    # 3. HR policy agent answer + citations (102s -> 116s)
-    convert(
-        ["-ss", "102", "-t", "14", "-i", str(video), "-vf", "setpts=0.5*PTS,fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=80[p];[s1][p]paletteuse=dither=bayer"],
-        DEMOS / "hr-agent-demo.gif",
-    )
-    # 4. Procurement tool execution: concat question input (230..235s) + $144 result (286..295.8s)
+    # 1. Streamlit Build page + completed fixture_procurement Results scorecard (zero overlap with trap_live)
     convert(
         [
-            "-ss", "230", "-t", "5", "-i", str(video),
-            "-ss", "286", "-t", "9.5", "-i", str(video),
+            "-ss", "1.8", "-t", "3.2", "-i", str(video),
+            "-ss", "18.2", "-t", "4.8", "-i", str(video),
             "-filter_complex",
-            "[0:v]setpts=0.65*PTS[v0];[1:v]setpts=0.65*PTS[v1];[v0][v1]concat=n=2:v=1:a=0,fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96[p];[s1][p]paletteuse=dither=bayer",
+            "[0:v]setpts=0.8*PTS[v0];[1:v]setpts=0.8*PTS[v1];[v0][v1]concat=n=2:v=1:a=0,fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96[p];[s1][p]paletteuse=dither=bayer",
+        ],
+        DEMOS / "streamlit-demo.gif",
+    )
+    # 2. Trap Groundability Guard Halted view ONLY (12.2s -> 16.8s)
+    convert(
+        ["-ss", "12.2", "-t", "4.6", "-i", str(video), "-vf", "fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=80[p];[s1][p]paletteuse=dither=bayer"],
+        DEMOS / "groundability-demo.gif",
+    )
+    # 3. HR policy agent: brief spinner + rendered answer & leave_policy.pdf citations
+    convert(
+        ["-ss", "107.0", "-t", "5.5", "-i", str(video), "-vf", "fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=80[p];[s1][p]paletteuse=dither=bayer"],
+        DEMOS / "hr-agent-demo.gif",
+    )
+    # 4. Procurement tool execution: question (231..232s) -> $144 answer & catalogue.csv row 2 (292.5..295.8s)
+    convert(
+        [
+            "-ss", "231", "-t", "1.2", "-i", str(video),
+            "-ss", "292.5", "-t", "3.3", "-i", str(video),
+            "-filter_complex",
+            "[0:v]setpts=0.9*PTS[v0];[1:v]setpts=1.1*PTS[v1];[v0][v1]concat=n=2:v=1:a=0,fps=7,scale=800:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=96[p];[s1][p]paletteuse=dither=bayer",
         ],
         DEMOS / "procurement-demo.gif",
     )
