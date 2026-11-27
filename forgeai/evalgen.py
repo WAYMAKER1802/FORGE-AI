@@ -123,9 +123,10 @@ def generate_eval(req,corpus,index,llm,diagnostics=None,progress=None):
             answer_topics=req.must_answer_topics; gen_scope=req.scope
             prev_qs=[c.question for c in cases if not c.should_refuse]
         try:
+            temp=min(0.85,max(llm.config.temperature,0.5)+0.05*max(0,offset-3))
             batch=llm.generate('evalgen',prompt('evalgen',scope=gen_scope,must_answer_topics=answer_topics,must_refuse_topics=req.must_refuse_topics,
-              requested_type=t,count=need,documents=doc_names,evidence=evidence,previous_questions=prev_qs, exhausted_facts=[{'document':doc,'text':fact} for (doc,fact),count in used_facts.items() if count>=3], rejection_feedback=feedback.get(t,[])),EvalBatch,
-              temperature=min(0.65,max(llm.config.temperature,0.5)),seed=llm.config.seed+attempt)
+              requested_type=t,count=need,documents=doc_names,evidence=evidence,previous_questions=prev_qs, exhausted_facts=[{'document':doc,'text':fact} for (doc,fact),count in used_facts.items() if count>=1], rejection_feedback=feedback.get(t,[])),EvalBatch,
+              temperature=temp,seed=llm.config.seed+attempt)
         except BudgetExceeded:
             if enough():diagnostics.append('Eval generation stopped at budget with minimum valid coverage.');break
             raise
