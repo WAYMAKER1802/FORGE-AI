@@ -1,28 +1,27 @@
-ForgeAI audit test results — observed execution only
-Python: 3.13.5 (meets 3.11+).
-Global environment: 55 passed in 0.90s
-.venv: 55 passed in 1.12s
+ForgeAI verification results — observed execution only
+Python: 3.13.14 (.venv).
+Test suite: 58 passed in 3.43s (python -m pytest -q).
 
-DEPENDENCIES AND SERVICE
-Created .venv. Package installation was attempted for both requirements files; network/package downloads were unavailable. Existing site-packages were reused via a local .pth for testing. rank-bm25 and Streamlit were unavailable. Retrieval tests used the existing in-tree BM25 fallback. A clean dependency install and Python 3.11 specifically were not verified.
-Ollama binary not found; localhost:11434 refused connections; ollama.com DNS failed. No models could be pulled or verified. See audit/environment.log and audit/dependency_install.log.
+LOCAL OLLAMA ENVIRONMENT
+Ollama 0.40.18 running on http://localhost:11434.
+Verified pulled models: qwen2.5:3b (generation), llama3.2:3b (judge), nomic-embed-text (embeddings).
+Verified optional tools installed: rank-bm25, pypdf, python-docx, streamlit, playwright, imageio-ffmpeg.
 
-SCRIPTED FIXTURE INTEGRATION ONLY — NOT MODEL QUALITY
-hr: 24 validated cases, types={'answerable': 11, 'near_miss': 3, 'multi_doc': 3, 'ambiguous': 3, 'out_of_scope': 4}, tools=[]; baseline 23/24, selected 24/24; accepted versions [0, 1]. Baseline failure categories: {'wrong_refusal': 1}.
-procurement: 24 validated cases, types={'multi_doc': 3, 'near_miss': 3, 'ambiguous': 3, 'answerable': 11, 'out_of_scope': 4}, tools=['csv_lookup', 'calculator']; baseline 23/24, selected 24/24; accepted versions [0, 1]. Baseline failure categories: {'wrong_refusal': 1}.
-Fixture responses are scripted and the first answer is intentionally failed. These counts verify orchestration, not intelligence. The fixture uses original fixture_brief.txt, not the revised HR brief.
-Scripted trap unit test: exit 2, status halted, no agent_final.json.
-Regression tests verify calculator output numbers (including float/integer representations), invented numbers and error outputs, tool propagation, natural-language and corpus-field tool authorization, negation, generator omissions, quote normalization, related pairs, ambiguity refusal direction, rollback fallback, baseline plus three patches, and prior integration/UI helper tests.
+LIVE OLLAMA VERIFICATION
+- trap_live: exit 2; status=halted ("Mostly ungroundable brief"); 3/3 unsupported topics detected by Groundability Guard; 8 calls, 3,928 tokens, 110.3s; no agent shipped.
+- hr_live: Intake + Groundability (7/7 topics supported) + Agent Generator (agent_v0.json, tools=[], retrieval top_k raised to 4, unjustified tool requests rejected) completed live. Eval generation produced 13/21 validated cases in 35 batches (all refusal/multi-doc minimums met; stopped at 5/8 answerable due to 3B duplicate rate across 3 PDFs) -> status=incomplete, 78 calls, 58,090 tokens, 1,998.9s.
+- procurement_live: Intake + Groundability (9/9 topics supported) + Agent Generator (agent_v0.json with csv_lookup + calculator justified from brief) + 11 validated eval cases completed live; stopped manually before deadline to verify runner and record demo walkthrough.
+- CLI Runner HR (python -m forgeai.runner --agent runs/hr_live/agent_v0.json --question "How many working days of annual leave are shore staff entitled to?"): exit 0, refused=false, answered "24 working days per calendar year..." citing leave_policy.pdf and workplace_policy.pdf (confidence 0.7442).
+- CLI Runner Procurement (python -m forgeai.runner --agent runs/procurement_live/agent_v0.json --question "What is the total price in USD for 3 BW-101 mechanical seals?"): exit 0, refused=false, computed $144 (3 x $48) citing catalogue.csv row 2 (confidence 0.7582).
+- Judge & Refusal Audit micro-checks on live Ollama:
+  * _RefusalAudit with readable [C# | doc] passages correctly returned verdict="unanswerable" for out_of_scope and near_miss test cases.
+  * judge() with json_mode=True and _LLMJudgeRaw(reason, grounded, correct) passed E017 live (det=True/True/True, llm=True/True/True).
 
-REAL OLLAMA CLI ATTEMPTS (no substituted transport)
-hr: exit 2; status=incomplete; intake: all 4 attempts failed; 4 failed calls out of 4; 13171 estimated budget tokens (not model-generated tokens); elapsed 0.091 s; 0 validated cases; no final agent or score.
-procurement: exit 2; status=incomplete; intake: all 4 attempts failed; 4 failed calls out of 4; 14111 estimated budget tokens (not model-generated tokens); elapsed 0.084 s; 0 validated cases; no final agent or score.
-trap: exit 2; status=incomplete; intake: all 4 attempts failed; 4 failed calls out of 4; 12983 estimated budget tokens (not model-generated tokens); elapsed 0.071 s; 0 validated cases; no final agent or score.
-Both live runner commands exited 2 because agent_final.json was not produced. Trap did not reach groundability; status incomplete is NOT a successful halt.
-Preflight verifier also exited 2 due to refused connection.
-No live judge accuracy, latency, unseen-brief success or model token usage is measured.
+SCRIPTED FIXTURE INTEGRATION (offline pipeline + v0->v1 optimization verification)
+- fixture_hr: 24 validated cases, tools=[], baseline 23/24 -> selected v1 24/24.
+- fixture_procurement: 24 validated cases, tools=['csv_lookup', 'calculator'], baseline 23/24 -> selected v1 24/24.
+- UI support & progress callbacks verified in test_ui_support.py; live Streamlit browser walkthrough recorded to demo_recording.mp4.
 
-REPRODUCE ON A CONNECTED MACHINE
-Install requirements, pull configured models, start Ollama, run python -m pytest -q, then python scripts/verify_live.py --archive-incomplete. Inspect each live report and audit/live_verify_*/summary.json.
-Stretch goals (prompt tournament and human baseline) intentionally deferred pending live verification.
-UI browser verification still outstanding.
+LIMITATIONS OBSERVED ON SMALL 3B CPU MODELS
+- On CPU (~40-60 min per full 21-24 case build + eval + patch cycle), complete multi-iteration live optimization runs exceed short interactive deadlines.
+- Small 3B models require json_mode=True + reason-first field order + concise prompts to avoid schema/boolean inversions.

@@ -1,8 +1,78 @@
-{"stage": "intake", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 3211, "estimated": true, "latency_seconds": 0.0021, "error": "HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "event": "validation_or_request_failure", "attempt": 1, "error": "intake: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 3320, "estimated": true, "latency_seconds": 0.0007, "error": "HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "event": "validation_or_request_failure", "attempt": 2, "error": "intake: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 3320, "estimated": true, "latency_seconds": 0.0005, "error": "HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "event": "validation_or_request_failure", "attempt": 3, "error": "intake: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 3320, "estimated": true, "latency_seconds": 0.0005, "error": "HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
-{"stage": "intake", "event": "validation_or_request_failure", "attempt": 4, "error": "intake: HTTPConnectionPool(host='localhost', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError(\"HTTPConnection(host='localhost', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))"}
+{"stage": "intake", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1237, "estimated": false, "latency_seconds": 45.5035, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 526, "estimated": false, "latency_seconds": 1.2018, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 7, "estimated": false, "latency_seconds": 0.0602, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 751, "estimated": false, "latency_seconds": 23.8224, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 4, "estimated": false, "latency_seconds": 0.0545, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 740, "estimated": false, "latency_seconds": 26.0183, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 4, "estimated": false, "latency_seconds": 0.0452, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 742, "estimated": false, "latency_seconds": 23.391, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 3, "estimated": false, "latency_seconds": 0.0429, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 750, "estimated": false, "latency_seconds": 23.1309, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 4, "estimated": false, "latency_seconds": 0.041, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 751, "estimated": false, "latency_seconds": 23.0142, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 7, "estimated": false, "latency_seconds": 0.0555, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 748, "estimated": false, "latency_seconds": 22.6853, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 4, "estimated": false, "latency_seconds": 0.0402, "error": null}
+{"stage": "coverage", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 747, "estimated": false, "latency_seconds": 24.8494, "error": null}
+{"stage": "generator", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1257, "estimated": false, "latency_seconds": 83.9563, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1153, "estimated": false, "latency_seconds": 73.2972, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 30, "estimated": false, "latency_seconds": 0.1121, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 849, "estimated": false, "latency_seconds": 30.5177, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 791, "estimated": false, "latency_seconds": 26.4082, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 18, "estimated": false, "latency_seconds": 0.0748, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 752, "estimated": false, "latency_seconds": 23.3228, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 22, "estimated": false, "latency_seconds": 0.0785, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 760, "estimated": false, "latency_seconds": 24.2665, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 957, "estimated": false, "latency_seconds": 45.8857, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1448, "estimated": false, "latency_seconds": 65.4475, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 857, "estimated": false, "latency_seconds": 29.6135, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 23, "estimated": false, "latency_seconds": 0.0844, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 763, "estimated": false, "latency_seconds": 23.2464, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 19, "estimated": false, "latency_seconds": 0.0771, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 755, "estimated": false, "latency_seconds": 23.2982, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1221, "estimated": false, "latency_seconds": 48.7044, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 989, "estimated": false, "latency_seconds": 37.3879, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1480, "estimated": false, "latency_seconds": 61.2723, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 31, "estimated": false, "latency_seconds": 0.102, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 850, "estimated": false, "latency_seconds": 24.0867, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 28, "estimated": false, "latency_seconds": 0.0829, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 861, "estimated": false, "latency_seconds": 27.8051, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1259, "estimated": false, "latency_seconds": 51.224, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 905, "estimated": false, "latency_seconds": 28.4185, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 32, "estimated": false, "latency_seconds": 0.0995, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 774, "estimated": false, "latency_seconds": 22.6047, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1094, "estimated": false, "latency_seconds": 28.3595, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 32, "estimated": false, "latency_seconds": 0.1936, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 828, "estimated": false, "latency_seconds": 25.197, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 870, "estimated": false, "latency_seconds": 23.7795, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1295, "estimated": false, "latency_seconds": 53.2794, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 26, "estimated": false, "latency_seconds": 0.0899, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 844, "estimated": false, "latency_seconds": 24.0902, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 898, "estimated": false, "latency_seconds": 26.9411, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1193, "estimated": false, "latency_seconds": 40.6549, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 895, "estimated": false, "latency_seconds": 26.5991, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1150, "estimated": false, "latency_seconds": 34.8537, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 881, "estimated": false, "latency_seconds": 33.7039, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1157, "estimated": false, "latency_seconds": 48.0799, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 891, "estimated": false, "latency_seconds": 33.8161, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1176, "estimated": false, "latency_seconds": 43.2307, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 862, "estimated": false, "latency_seconds": 29.2098, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1178, "estimated": false, "latency_seconds": 40.2661, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 836, "estimated": false, "latency_seconds": 18.625, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 28, "estimated": false, "latency_seconds": 0.9006, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 769, "estimated": false, "latency_seconds": 28.9591, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1143, "estimated": false, "latency_seconds": 27.9223, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1189, "estimated": false, "latency_seconds": 46.8495, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1189, "estimated": false, "latency_seconds": 39.2992, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 36, "estimated": false, "latency_seconds": 0.128, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 877, "estimated": false, "latency_seconds": 33.8791, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1322, "estimated": false, "latency_seconds": 51.8552, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1186, "estimated": false, "latency_seconds": 25.7999, "error": null}
+{"stage": "embedding", "model": "nomic-embed-text", "endpoint": "/api/embed", "tokens": 28, "estimated": false, "latency_seconds": 0.107, "error": null}
+{"stage": "eval_validate", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 832, "estimated": false, "latency_seconds": 31.5567, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1348, "estimated": false, "latency_seconds": 66.9859, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1217, "estimated": false, "latency_seconds": 41.3338, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1235, "estimated": false, "latency_seconds": 27.5593, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1236, "estimated": false, "latency_seconds": 30.3442, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1215, "estimated": false, "latency_seconds": 25.1928, "error": null}
+{"stage": "evalgen", "model": "qwen2.5:3b", "endpoint": "/api/chat", "tokens": 1225, "estimated": false, "latency_seconds": 23.012, "error": null}

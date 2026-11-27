@@ -1,5 +1,5 @@
 {
   "status": "incomplete",
-  "reason": "intake: all 4 attempts failed",
+  "reason": "Insufficient validated eval cases or missing required case types; agent is not certified.",
   "selected_version": null
 }

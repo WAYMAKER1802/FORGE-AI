@@ -12,12 +12,18 @@ from .judge import judge
 def score(results):return sum(r.passed for r in results)/len(results) if results else 0.0
 
 def evaluate(agent,cases,corpus,llm,index=None,progress=None):
-    runner=AgentRunner(agent,corpus,llm,index); results=[]
+    runner=AgentRunner(agent,corpus,llm,index); traces=[]; results=[]
+    # Batch agent inference before judging so Ollama does not reload 3B weights on every case.
     for case in cases:
         try:
             try:trace=runner.ask(case.question)
             except BudgetExceeded:raise
             except LLMError as exc:trace=Trace(refusal('I could not verify an answer due to a retrieval or model failure.'),[],[],str(exc))
+            traces.append((case,trace))
+        except BudgetExceeded as e:
+            return results,str(e)
+    for case,trace in traces:
+        try:
             result=judge(case,trace.answer,trace.hits,llm,runtime_error=trace.error,tool_results=trace.tools)
             results.append(result)
             if progress:progress(results)

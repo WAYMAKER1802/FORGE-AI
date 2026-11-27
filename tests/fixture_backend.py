@@ -23,7 +23,19 @@ class FixtureSession:
         return v.tolist()
     def post(self,url,json,timeout):
         if url.endswith('/api/embed'):return Response({'embeddings':[self.vector(s) for s in json['input']],'prompt_eval_count':sum(len(tokens(s)) for s in json['input'])})
-        schema=json['format']['title']; content=json['messages'][1]['content']; data=__import__('json').JSONDecoder().raw_decode(content.split(MARKER,1)[1])[0]
+        fmt=json['format']; content=json['messages'][1]['content']
+        if isinstance(fmt,dict):
+            schema=fmt['title']; data=__import__('json').JSONDecoder().raw_decode(content.split(MARKER,1)[1])[0]
+        elif MARKER in content:
+            if '"case":' in content:
+                schema='_RefusalAudit' if '"should_refuse": true' in content else '_AnswerAudit'
+            else:
+                schema='CoverageVerdict'
+            data=__import__('json').JSONDecoder().raw_decode(content.split(MARKER,1)[1])[0]
+        else:
+            schema='_RefusalAudit' if '\nRefusal topics:' in content else ('_AnswerAudit' if content.startswith('Question:') else 'CoverageVerdict')
+            ids=re.findall(r'^\[(C\d+)\s*\|',content,re.M)
+            data={'evidence':[{'chunk_id':cid} for cid in ids]}
         result=self.respond(schema,content,data)
         return Response({'message':{'content':__import__('json').dumps(result)},'prompt_eval_count':len(tokens(content)),'eval_count':len(tokens(str(result)))})
     @staticmethod
@@ -50,6 +62,10 @@ class FixtureSession:
             return dict(scope='Ship-spares catalogue and supplier terms',audience='purchasing officers',tone='concise',must_answer_topics=['catalogue SKU material stock','supplier warranty and freight','order costs'],must_refuse_topics=['engineering suitability','live stock guarantee'],questions=[])
         if schema=='CoverageVerdict':
             return dict(status='supported',evidence_ids=[h['chunk_id'] for h in d.get('evidence',[])][:1],reason='Fixture: accepted for orchestration exercise.')
+        if schema=='_AnswerAudit':
+            return dict(reason='Fixture: accepted for orchestration exercise.',valid=True)
+        if schema=='_RefusalAudit':
+            return dict(reason='Fixture: refusal accepted for orchestration exercise.',verdict='unanswerable')
         if schema=='AgentDraft':
             tools=[]
             if self.domain!='hr':tools=[dict(name='csv_lookup',justification='Look up catalogue entries by part number.',requirement_quote='catalogue CSV'),dict(name='calculator',justification='Calculate documented order totals.',requirement_quote='calculate order totals')]
@@ -68,7 +84,12 @@ class FixtureSession:
                     for b in facts:
                         if a[0]!=b[0]:add(self.question(a)+' Also '+self.question(b),[a,b])
             elif typ=='ambiguous':
-                for f in facts:add(f'For [{f[0]}], could you clarify [{f[1]}]?', [f])
+                if facts:
+                    for f in facts:add(f'For [{f[0]}], could you clarify [{f[1]}]?', [f])
+                else:
+                    for topic in d.get('must_answer_topics',[]) or ['policy']:
+                        for qualifier in ('which specific document or item applies','what exact rule applies here','which case or variant is meant'):
+                            add(f'Could you clarify regarding {topic}: {qualifier}?',[],True)
             else:
                 for f in facts:add(self.question(f),[f])
             return {'cases':out[:need] or [dict(question='An intentionally invalid duplicate fallback question?',case_type=typ,expected_sources=[],key_facts=[],should_refuse=False,rationale='Invalid fixture fallback')]}
@@ -83,9 +104,11 @@ class FixtureSession:
                     if s not in sources:sources.append(s)
             if len(chosen)!=len(pairs) or (self.fail_first and self.answer_calls==1):return dict(answer='I cannot answer from available evidence.',sources=[],confidence=0,refused=True)
             return dict(answer=' '.join(chosen),sources=sources,confidence=.8,refused=False)
-        if schema=='JudgeVerdict':
+        if schema in {'JudgeVerdict','_LLMJudgeRaw'}:
             a=d['answer']; expected=d['should_refuse']; correct=(a['refused']==expected and (expected or all(fact_match(f['text'],a['answer']) for f in d['key_facts'])))
-            return dict(grounded=correct,correct=correct,correctly_refused=a['refused']==expected,reason='Scripted fixture comparison, not an LLM verdict.')
+            out=dict(grounded=correct,correct=correct,reason='Scripted fixture comparison, not an LLM verdict.')
+            if schema=='JudgeVerdict':out['correctly_refused']=a['refused']==expected
+            return out
         if schema=='FailureVerdict':return dict(category='prompt_defect',reason='Fixture classification.')
         if schema=='PromptPatch':return dict(clause='Answer all parts explicitly and preserve documentary citations.')
         raise AssertionError(schema)

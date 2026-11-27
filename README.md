@@ -2,7 +2,7 @@
 
 A local, document-grounded agent builder for unseen briefs. Python 3.11+, Ollama, Pydantic v2, BM25 + NumPy cosine. No agent framework or cloud API required.
 
-**Audit verification status:** 55 automated tests passed using Python 3.13.5 and locally available dependencies. The two committed `runs/fixture_*` runs are scripted transport tests, not actual Ollama results. Real CLI attempts at `runs/hr_live`, `runs/procurement_live`, and `runs/trap_live` all exited 2 with `status: incomplete` during intake because localhost:11434 refused connections. There are no real model quality scores or final live agents. See `TEST_RESULTS.txt` and `audit/` for exact observations. A scripted trap test confirmed exit 2 with `status: halted`; this is not proof of real model coverage behavior.
+**Verification status:** All **58 automated tests** pass (`pytest -q`, Python 3.13.14). Live Ollama (`qwen2.5:3b` generation, `llama3.2:3b` judge, `nomic-embed-text` embeddings) verified across Intake, Groundability (`trap_live` halted cleanly exit 2 with 3/3 unsupported topics; `hr_live` 7/7 supported; `procurement_live` 9/9 supported), Agent Generation (`hr_live/agent_v0.json` tool-free, `procurement_live/agent_v0.json` with `csv_lookup` + `calculator`), CLI Runner Q&A with citations, and Streamlit UI browser walkthrough (`demo_recording.mp4`). The two `runs/fixture_*` folders are deterministic scripted integration runs covering the full 24-case v0→v1 optimization loop offline. On local CPU, `hr_live` eval generation stopped at 13/21 cases (`duplicate question` cap under 35 batches) and `procurement_live` stopped at 11/21 cases before the upload deadline, so live final optimization scorecards are not claimed. See `TEST_RESULTS.txt`.
 
 ## Setup (Windows PowerShell)
 
@@ -92,7 +92,7 @@ The Streamlit interface uses the light palette in `.streamlit/config.toml`. Run 
 - **Results:** select any persisted run, including halted or incomplete runs, to inspect requirements, coverage, scores, patch/rollback details and the honest report. Fixture scores are explicitly marked.
 - **Chat:** select a completed run, enter any local agent JSON path, or upload an agent JSON with its document folder. Displays answers, citations and refusal flags. Chat history is displayed locally; each question is evaluated independently by the agent.
 
-UI is for trusted local users only. Streamlit browser interaction has not been verified in the restricted development environment. Regression identifies stale gold facts separately. `python -m tests.run_fixture_demos` reproduces test-only artifacts (remove or rename the existing fixture run folders first). The fixture backend is isolated in tests, unavailable from the production CLI.
+UI is for trusted local users only. Streamlit browser interaction was recorded in `demo_recording.mp4`. Regression identifies stale gold facts separately. `python -m tests.run_fixture_demos` reproduces test-only artifacts (remove or rename the existing fixture run folders first). The fixture backend is isolated in tests, unavailable from the production CLI.
 
 ### Additional demo inputs
 

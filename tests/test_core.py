@@ -238,3 +238,49 @@ def test_corpus_specific_field_intent_and_no_generic_forecast(tmp_path):
     assert not permitted('http_api','Provide a sales forecast based on documented orders.',c)
     assert not permitted('http_api','Explain the current temperature limits in the maintenance guide.',c)
     assert not permitted('csv_lookup','Do not show the branch or membership status.',c)
+
+
+def test_groundability_diverse_hits_prevents_csv_starvation(tmp_path):
+    from forgeai.groundability import _diverse_hits
+    rows='\n'.join(f'S-{i},Part {i},10' for i in range(12))
+    (tmp_path/'catalogue.csv').write_text('sku,description,price\n'+rows+'\n')
+    (tmp_path/'supplier.pdf').write_text('Warranty term: 12 months from recorded delivery.')
+    # Build a corpus with 12 CSV row segments and 1 text policy file.
+    (tmp_path/'supplier.md').write_text('Warranty term: 12 months from recorded delivery. Payment Net 30.')
+    (tmp_path/'supplier.pdf').unlink()
+    c=Corpus(tmp_path)
+    idx=Index(c,LLM(Config(),session=FixtureSession()),Chunking())
+    hits=_diverse_hits(idx,'compare supplier ordering and warranty policies')
+    assert 'supplier.md' in {h.chunk.document for h in hits}
+
+
+def test_groundability_maps_short_aliases(tmp_path):
+    (tmp_path/'a.txt').write_text('Annual leave entitlement: 24 working days.');c=Corpus(tmp_path)
+    class AliasLLM:
+        def generate(self,*args,**kwargs):return CoverageVerdict(status='supported',evidence_ids=['C1'],reason='Found in C1.')
+    req=Requirements(brief='Leave',scope='hr',audience='staff',tone='plain',must_answer_topics=['annual leave'],must_refuse_topics=[],documents=c.documents)
+    idx=Index(c,LLM(Config(),session=FixtureSession()),Chunking())
+    r=guard(req,idx,AliasLLM())
+    assert not r.halted and r.must_answer_topics==['annual leave']
+    assert r.coverage[0].evidence_ids==[idx.chunks[0].id]
+
+
+def test_generator_canonicalizes_paraphrased_quote_and_clamps_retrieval(tmp_path):
+    from forgeai.generator import generate
+    (tmp_path/'data.csv').write_text('sku,price\nA,25\nB,30\n');c=Corpus(tmp_path)
+    req=Requirements(brief='Look up SKUs in the catalogue CSV and calculate order totals.',scope='pricing',audience='buyers',tone='plain',must_answer_topics=['prices'],must_refuse_topics=[],documents=c.documents)
+    class ParaphrasingGenerator:
+        def generate(self,*a,**kw):
+            return AgentDraft(
+                system_prompt='Answer only documented pricing questions concisely.',
+                chunking=Chunking(),
+                retrieval=RetrievalParams(top_k=1,bm25_weight=.45,embedding_weight=.55,min_score=.50),
+                tools=[
+                    ToolChoice(name='csv_lookup',justification='Look up SKUs in the catalogue CSV.',requirement_quote='search catalogue SKUs'),
+                    ToolChoice(name='calculator',justification='Calculate order totals and costs.',requirement_quote='compute order totals'),
+                    ToolChoice(name='http_api',justification='Weather check.',requirement_quote='check weather')
+                ],
+                refusal_policy='Refuse unsupported requests.')
+    agent=generate(req,c,ParaphrasingGenerator(),'documents')
+    assert {t.name for t in agent.tools}=={'csv_lookup','calculator'}
+    assert agent.retrieval.top_k>=3 and agent.retrieval.min_score<=0.35

@@ -1,10 +1,21 @@
 """Frozen document-derived evals. Literal validation precedes semantic review."""
 import random
 from collections import Counter
+from typing import Literal
 import numpy as np
-from .schemas import EvalBatch, EvalCase, RetrievalParams, CoverageVerdict
-from .llm import prompt, LLMError, BudgetExceeded
+from pydantic import Field
+from .schemas import EvalBatch, EvalCase, RetrievalParams, CoverageVerdict, Schema
+from .llm import prompt, LLMError, BudgetExceeded, ROOT
+from .groundability import _diverse_hits
 from .retrieval import normalize, quote_contains, quote_tokens, tokens
+
+class _AnswerAudit(Schema):
+    reason: str = Field(max_length=400)
+    valid: bool
+
+class _RefusalAudit(Schema):
+    reason: str = Field(max_length=400)
+    verdict: Literal['unanswerable', 'answered']
 
 TYPES=('answerable','out_of_scope','ambiguous','multi_doc','near_miss')
 STOP=set('the a an and or of to in for is are be with on at by as from this that it may must should can will not'.split())
@@ -45,6 +56,21 @@ def related_pairs(index,seed=42):
     return [(chunks[i],chunks[j]) for (i,j),_ in sorted(pairs.items(),key=lambda x:(-x[1],x[0]))]
 
 def _evidence(chunk):return dict(document=chunk.document,location=chunk.location,text=chunk.text,chunk_id=chunk.id)
+def _gen_evidence(chunk):return dict(document=chunk.document,location=chunk.location,text=chunk.text)
+
+def _refusal_audit_prompt(draft,refusals,hits):
+    template=(ROOT/'prompts'/'eval_validate_refusal.md').read_text(encoding='utf-8').strip()
+    passages='\n\n'.join(f'[C{i} | {h.chunk.document}]\n{h.chunk.text}' for i,h in enumerate(hits,1))
+    return f'Question: {draft.question}\nCase type: {draft.case_type}\nRefusal topics: {", ".join(refusals) or "none"}\n\nPassages:\n{passages}\n\n{template}'
+
+def _answer_audit_prompt(draft,req,evidence):
+    template=(ROOT/'prompts'/'eval_validate.md').read_text(encoding='utf-8').strip()
+    passages='\n\n'.join(f'[C{i} | {h["document"]}]\n{h["text"]}' for i,h in enumerate(evidence,1))
+    facts='\n'.join(f'- ({f.document}) {f.text}' for f in draft.key_facts) or 'none'
+    return (f'Question: {draft.question}\nCase type: {draft.case_type}\nScope: {req.scope}\n'
+            f'Allowed topics: {", ".join(req.must_answer_topics) or "none"}\n'
+            f'Expected sources: {", ".join(draft.expected_sources) or "none"}\n'
+            f'Key facts:\n{facts}\n\nPassages:\n{passages}\n\n{template}')
 
 def validation_evidence(draft,index):
     # Include actual chunks containing gold quotes, not only search hits. This
@@ -76,14 +102,30 @@ def generate_eval(req,corpus,index,llm,diagnostics=None,progress=None):
         # Give each deficient type a turn; prioritize minimum quotas first.
         priority=[t for t in unmet if counts[t]<minimum[t]] or unmet
         t=min(priority,key=lambda k:(attempts[k],TYPES.index(k)));offset=attempts[t];attempts[t]+=1
-        need=min(1 if feedback.get(t) and offset>=3 else 3,targets[t]-counts[t]); start=(attempt*3+offset)%len(chunks)
-        sample=[chunks[(start+i)%len(chunks)] for i in range(min(3,len(chunks)))]
-        if t=='multi_doc':
+        need=min(1 if feedback.get(t) and offset>=3 else 2,targets[t]-counts[t]); start=(attempt*3+offset)%len(chunks)
+        if t=='answerable':
+            # Rotate single focused chunks so answerable questions stay scoped to one chunk's facts.
+            sample=[chunks[offset%len(chunks)]]
+        elif t=='multi_doc':
             a,b=pairs[offset%len(pairs)];sample=[a,b]
-        evidence=[_evidence(c) for c in sample]
+        else:
+            sample=[chunks[(start+i)%len(chunks)] for i in range(min(3,len(chunks)))]
+        if t in {'out_of_scope','near_miss','ambiguous'}:
+            evidence=[]; doc_names=[d.name for d in corpus.documents] if t in {'near_miss','ambiguous'} else []
+            if t=='out_of_scope': answer_topics=[]; gen_scope=f'OUTSIDE THE SCOPE OF: {req.scope}'
+            elif t=='near_miss' and req.must_refuse_topics: answer_topics=[]; gen_scope=req.scope
+            elif t=='ambiguous' and req.must_answer_topics:
+                answer_topics=[req.must_answer_topics[offset%len(req.must_answer_topics)]]; gen_scope=req.scope
+            else: answer_topics=req.must_answer_topics; gen_scope=req.scope
+            prev_qs=[c.question for c in cases if c.should_refuse]
+        else:
+            evidence=[_gen_evidence(c) for c in sample]; doc_names=list(dict.fromkeys(c.document for c in sample))
+            answer_topics=req.must_answer_topics; gen_scope=req.scope
+            prev_qs=[c.question for c in cases if not c.should_refuse]
         try:
-            batch=llm.generate('evalgen',prompt('evalgen',scope=req.scope,must_answer_topics=req.must_answer_topics,must_refuse_topics=req.must_refuse_topics,
-              requested_type=t,count=need,evidence=evidence,previous_questions=[c.question for c in cases], exhausted_facts=[{'document':doc,'text':fact} for (doc,fact),count in used_facts.items() if count>=3], rejection_feedback=feedback.get(t,[])),EvalBatch)
+            batch=llm.generate('evalgen',prompt('evalgen',scope=gen_scope,must_answer_topics=answer_topics,must_refuse_topics=req.must_refuse_topics,
+              requested_type=t,count=need,documents=doc_names,evidence=evidence,previous_questions=prev_qs, exhausted_facts=[{'document':doc,'text':fact} for (doc,fact),count in used_facts.items() if count>=3], rejection_feedback=feedback.get(t,[])),EvalBatch,
+              temperature=min(0.65,max(llm.config.temperature,0.5)),seed=llm.config.seed+attempt)
         except BudgetExceeded:
             if enough():diagnostics.append('Eval generation stopped at budget with minimum valid coverage.');break
             raise
@@ -95,14 +137,24 @@ def generate_eval(req,corpus,index,llm,diagnostics=None,progress=None):
             if d.case_type!=t:error='unexpected case type'
             if norm in seen:error='duplicate question'
             if not error and any(used_facts[(f.document,normalize(f.text))]>=3 for f in d.key_facts):error='repeated key fact'
+            if not error and any(f.text.count('|')>1 for f in d.key_facts):error='key_fact copies whole multi-column row instead of atomic fact'
             # A generated fact must be in the supplied sample, not merely a lucky
             # guess in the corpus. The latter alone is insufficient provenance.
-            if not error and any(not any(c.document==f.document and quote_contains(f.text,c.text) for c in sample) for f in d.key_facts):error='fact not present in supplied generation chunks'
+            if not error and evidence and any(not any(c.document==f.document and quote_contains(f.text,c.text) for c in sample) for f in d.key_facts):error='fact not present in supplied generation chunks'
+            if not error:
+                hits=index.search(d.question,RetrievalParams(top_k=4,min_score=0),ignore_threshold=True)
+                if d.should_refuse and hits and hits[0].score>=0.72:
+                    error='refusal question closely matches documented evidence'
             if not error:
                 try:
-                    v=llm.generate('eval_validate',prompt('eval_validate',scope=req.scope,topics=req.must_answer_topics,refusals=req.must_refuse_topics,
-                        case=d.model_dump(),evidence=validation_evidence(d,index)),CoverageVerdict,model=llm.config.judge_model or llm.config.model,temperature=0)
-                    if v.status!='supported':error='semantic validation: '+v.reason
+                    if d.should_refuse:
+                        v=llm.generate('eval_validate',_refusal_audit_prompt(d,req.must_refuse_topics,_diverse_hits(index,d.question)),
+                            _RefusalAudit,model=llm.config.model,temperature=0,num_predict=200,json_mode=True)
+                        if v.verdict=='answered':error='semantic validation: '+v.reason
+                    else:
+                        v=llm.generate('eval_validate',_answer_audit_prompt(d,req,validation_evidence(d,index)),
+                            _AnswerAudit,model=llm.config.model,temperature=0,num_predict=200,json_mode=True)
+                        if not v.valid:error='semantic validation: '+v.reason
                 except BudgetExceeded:raise
                 except LLMError as e:error='semantic validation unavailable: '+str(e)
             if error:

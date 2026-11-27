@@ -1,1 +1,203 @@
-[]
+[
+  {
+    "question": "What are the procedures for requesting and approving sick leave, and what are the consequences of not submitting a medical certificate for 2 consecutive sick days?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "A certificate is required after 2 consecutive sick days."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question asks about procedures and consequences, which can be answered using the provided policy text.",
+    "id": "E009",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the typical benefits offered to shore-based employees of a shipping company?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The topic is outside the scope of the provided HR policies for shore-based employees and line managers.",
+    "id": "E002",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the typical benefits offered to shore-based employees of a shipping company that are not related to the employment of the vessel's crew members?",
+    "case_type": "ambiguous",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question asks about benefits, which are not specifically mentioned in the corpus, making it an underspecified query.",
+    "id": "E008",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the procedures for requesting and approving emergency leave, and what is the deadline for submitting corrections for any attendance issues?",
+    "case_type": "multi_doc",
+    "expected_sources": [
+      "leave_policy.pdf",
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "Notify the reporting manager as soon as reasonably possible."
+      },
+      {
+        "document": "workplace_policy.pdf",
+        "text": "Submit corrections within 3 working days."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is about the procedures for requesting and approving emergency leave, and the deadline for submitting corrections for attendance issues, which are both within the scope of the provided documents.",
+    "id": "E007",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the typical benefits offered to shore-based employees that are not related to the employment of the vessel's crew members?",
+    "case_type": "ambiguous",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "Avoiding the mention of specific benefits or policies to make the question genuinely underspecified.",
+    "id": "E011",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the procedures for requesting and approving sick leave, and what is the deadline for submitting corrections for any attendance issues?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "workplace_policy.pdf",
+        "text": "Submit corrections within 3 working days."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is about sick leave procedures and attendance corrections, which can be answered using the provided policy document.",
+    "id": "E013",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the procedures for requesting and approving sick leave, and what is the maximum number of unused annual leave days that can be carried forward?",
+    "case_type": "multi_doc",
+    "expected_sources": [
+      "leave_policy.pdf",
+      "workplace_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "Leave approval: The reporting manager approves requests in the HR portal."
+      },
+      {
+        "document": "workplace_policy.pdf",
+        "text": "Complete onboarding within 5 working days of joining."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is about leave entitlements and approval process, which are both within the scope of the provided documents.",
+    "id": "E006",
+    "origin": "llm"
+  },
+  {
+    "question": "Can you provide an overview of the legal framework governing the employment of crew members on a shipping vessel?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The topic is outside the scope of the provided HR policies for shore-based employees and line managers.",
+    "id": "E003",
+    "origin": "llm"
+  },
+  {
+    "question": "What is the deadline for submitting expense claims, and what is the minimum length of a password required for information security?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "expenses_security.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "expenses_security.pdf",
+        "text": "Expense submission deadline:\nSubmit claims within 15 calendar days of the expense."
+      },
+      {
+        "document": "expenses_security.pdf",
+        "text": "Password minimum:\nPasswords must contain at least 14 characters."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question asks for facts from two distinct documents (expense submission deadline and password requirements), and the documents are provided.",
+    "id": "E010",
+    "origin": "llm"
+  },
+  {
+    "question": "How do shore-based employees typically contribute to the security of the vessel they are not directly responsible for?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is tangential to the HR policies for shore-based employees and line managers, but asks about security, which is not covered in the corpus.",
+    "id": "E004",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the specific payroll information that should be kept confidential for shore-based employees?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is tangential to the HR policies for shore-based employees and line managers, but asks about payroll information, which is not covered in the corpus.",
+    "id": "E005",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the procedures for requesting and approving both annual leave and sick leave, and what are the consequences of not submitting a medical certificate for 2 consecutive sick days?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "Annual leave notice: Submit planned leave at least 7 calendar days in advance."
+      },
+      {
+        "document": "leave_policy.pdf",
+        "text": "Medical certificate: A certificate is required after 2 consecutive sick days."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question covers both annual leave and sick leave procedures, as well as the consequence of not not submitting a medical certificate for 2 consecutive sick days.",
+    "id": "E012",
+    "origin": "llm"
+  },
+  {
+    "question": "Under what circumstances must a manager approve any leave cancellation, and what is the maximum number of unused annual leave days that can be carried forward?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "leave_policy.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "leave_policy.pdf",
+        "text": "A manager must approve any cancellation after confirmation."
+      },
+      {
+        "document": "leave_policy.pdf",
+        "text": "A maximum of 5 unused annual leave days may carry forward."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is directly answerable using the provided policy text.",
+    "id": "E001",
+    "origin": "llm"
+  }
+]

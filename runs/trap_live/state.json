@@ -1,5 +1,5 @@
 {
-  "status": "incomplete",
-  "reason": "intake: all 4 attempts failed",
+  "status": "halted",
+  "reason": "Mostly ungroundable brief. See coverage.md and requirements.json.",
   "selected_version": null
 }

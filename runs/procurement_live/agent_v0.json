@@ -1,0 +1,107 @@
+{
+  "system_prompt": "Build a ship-spares procurement assistant for purchasing officers that can look up part numbers and SKUs in the catalogue CSV, explain recorded stock, materials, unit prices and lead times, compare supplier ordering and warranty policies, and calculate order totals and costs from documented prices and quantities. Be concise and cite the catalogue or supplier policy. Refuse unsupported engineering suitability, live stock guarantees, and unrelated requests; do not invent supplier terms. Use csv_lookup for explicit catalogue/table/CSV lookup and calculator for explicit calculations, costs, totals or quantities.",
+  "chunking": {
+    "size": 1100,
+    "overlap": 50
+  },
+  "retrieval": {
+    "top_k": 4,
+    "bm25_weight": 0.45,
+    "embedding_weight": 0.55,
+    "min_score": 0.25
+  },
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "justification": "Find rows in an indexed CSV by exact column and case-insensitive value.",
+      "requirement_quote": "Build a ship-spares procurement assistant for purchasing officers that can look up part numbers and SKUs in the catalogue CSV, explain recorded stock, materials, unit prices and lead times, compare supplier ordering and warranty policies, and calculate order totals and costs from documented prices and quantities. Be concise and cite the catalogue or supplier policy. Refuse unsupported engineering suitability, live stock guarantees, and unrelated requests; do not invent supplier terms."
+    },
+    {
+      "name": "calculator",
+      "justification": "Evaluate bounded numeric arithmetic.",
+      "requirement_quote": "Build a ship-spares procurement assistant for purchasing officers that can look up part numbers and SKUs in the catalogue CSV, explain recorded stock, materials, unit prices and lead times, compare supplier ordering and warranty policies, and calculate order totals and costs from documented prices and quantities. Be concise and cite the catalogue or supplier policy. Refuse unsupported engineering suitability, live stock guarantees, and unrelated requests; do not invent supplier terms."
+    }
+  ],
+  "refusal_policy": "Refuse unsupported engineering suitability, live stock guarantees, and unrelated requests; do not invent supplier terms.",
+  "version": 0,
+  "docs_path": "documents",
+  "scope": "ship-spares procurement assistant",
+  "audience": "purchasing officers",
+  "tone": "concise and factual",
+  "must_answer_topics": [
+    "part_numbers",
+    "SKUs",
+    "catalogue",
+    "supplier_policies",
+    "lead_times",
+    "unit_prices",
+    "order_totals",
+    "costs"
+  ],
+  "must_refuse_topics": [
+    "engineering_suitability",
+    "live_stock_guarantees",
+    "unrelated_requests"
+  ],
+  "output_contract": {
+    "$defs": {
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document",
+          "location",
+          "chunk_id"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "minLength": 1,
+        "title": "Answer",
+        "type": "string"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "confidence": {
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Confidence",
+        "type": "number"
+      },
+      "refused": {
+        "title": "Refused",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "sources",
+      "confidence",
+      "refused"
+    ],
+    "title": "Answer",
+    "type": "object"
+  }
+}

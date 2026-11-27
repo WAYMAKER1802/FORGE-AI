@@ -63,18 +63,20 @@ class LLM:
         if self.log_path:
             self.log_path.parent.mkdir(parents=True,exist_ok=True)
             with self.log_path.open('a',encoding='utf-8') as f: f.write(json.dumps(event,ensure_ascii=False)+'\n')
-    def generate(self, stage, content, schema: type[T], *, model=None, temperature=None) -> T:
-        feedback=''; model=model or self.config.model
+    def generate(self, stage, content, schema: type[T], *, model=None, temperature=None, num_predict=None, json_mode=False, seed=None) -> T:
+        feedback=''; model=model or self.config.model; max_out=self.config.num_predict if num_predict is None else num_predict
+        fmt='json' if json_mode else schema.model_json_schema()
+        used_seed=self.config.seed if seed is None else seed
         for attempt in range(self.config.max_retries+1):
             text=content+feedback
-            estimate=math.ceil((len(text)+len(json.dumps(schema.model_json_schema())))/3)+self.config.num_predict
+            estimate=math.ceil((len(text)+len(json.dumps(schema.model_json_schema())))/3)+max_out
             available=self.config.max_tokens-self.tokens
             if available<estimate: raise BudgetExceeded(f'Insufficient tokens for {stage}')
             try:
-                result=self._post('/api/chat',dict(model=model,stream=False,format=schema.model_json_schema(),
+                result=self._post('/api/chat',dict(model=model,stream=False,format=fmt,
                     messages=[{'role':'system','content':(ROOT/'prompts'/'llm_system.md').read_text(encoding='utf-8')},
                               {'role':'user','content':text}],options=dict(temperature=self.config.temperature if temperature is None else temperature,
-                    seed=self.config.seed,num_ctx=self.config.num_ctx,num_predict=self.config.num_predict)),stage,estimate)
+                    seed=used_seed,num_ctx=self.config.num_ctx,num_predict=max_out)),stage,estimate)
                 raw=result.get('message',{}).get('content','')
                 return schema.model_validate_json(raw)
             except BudgetExceeded: raise

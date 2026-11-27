@@ -1,14 +1,28 @@
 # ForgeAI quality report
 
-**Status:** incomplete — intake: all 4 attempts failed
+**Status:** halted — Mostly ungroundable brief. See coverage.md and requirements.json.
 
 **Backend:** Ollama. Generation: `qwen2.5:3b`; judge: `llama3.2:3b`; embeddings: `nomic-embed-text`.
 
 ## Groundability
-Requirements were not produced.
+Brief: I need an assistant that answers questions about employee health insurance claims, stock option vesting, and the company's maternity hospital tie-ups.
+
+| Topic | Coverage | Retrieval score | Explanation |
+|---|---|---:|---|
+| employee_health_insurance_claims | unsupported | 0.470 | None of the provided passages contain facts about employee health insurance claims. |
+| stock_option_vesting | unsupported | 0.291 | None of the provided passages contain facts about stock option vesting. |
+| maternity_hospital_tie-ups | unsupported | 0.270 | None of the passages contain facts about maternity hospital tie-ups. |
+
+Warnings and limitations identified at intake:
+- Unsupported must-answer topic moved to refusal list: employee_health_insurance_claims
+- Unsupported must-answer topic moved to refusal list: stock_option_vesting
+- Unsupported must-answer topic moved to refusal list: maternity_hospital_tie-ups
+- Mostly ungroundable brief; no agent will be shipped.
+
+Refusal boundaries: expenses_security; leave_policy; workplace_policy; employee_health_insurance_claims; stock_option_vesting; maternity_hospital_tie-ups
 
 ## Evaluation and selection
-Validated cases: 0. Selected agent version: None. Stop reason: intake: all 4 attempts failed.
+Validated cases: 0. Selected agent version: None. Stop reason: Mostly ungroundable brief. See coverage.md and requirements.json..
 Final verified case-pass score: not measured. A generated test set is not a population-wide accuracy estimate; optimization on the same set can overfit. No independent holdout is claimed.
 Judge model differs from generation model: True. Single-response rubric, randomized evidence order and strict deterministic/LLM agreement used.
 Judge disagreement (any of three verdicts): 0/0 (not measured); missing judge verdicts: 0.
@@ -29,11 +43,11 @@ No audit messages.
 ## Budget used
 ```json
 {
-  "tokens": 12983,
-  "elapsed_seconds": 0.071,
-  "calls": 4,
-  "failed_calls": 4,
-  "estimated_token_calls": 4,
+  "tokens": 3928,
+  "elapsed_seconds": 110.323,
+  "calls": 8,
+  "failed_calls": 0,
+  "estimated_token_calls": 0,
   "token_budget": 300000,
   "seconds_budget": 7200.0
 }

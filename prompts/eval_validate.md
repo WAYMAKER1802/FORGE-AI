@@ -1,1 +1,7 @@
-Independently audit the proposed QA case. Here status=supported means the TEST is valid: for answerable cases the question is in scope, the literal facts actually answer it, and if multi_doc both sources are required; for refusal cases it is outside scope or genuinely unanswerable/ambiguous, not merely difficult. Reject questions that reveal answers, make unsupported assumptions, ask unrelated facts, or should instead be answered. partial/unsupported mean invalid or uncertain test. The exact facts were checked against full documents by code; retrieval can miss a source, so consider the provided fact quotes too. Return status, evidence_ids (can be empty), and a short reason. Do not answer the question.
+Independently audit the proposed QA case. Return JSON matching {reason, valid}.
+First write a concise 1-sentence reason, then set valid=true ONLY if:
+1) the Question fits Scope and Allowed topics,
+2) EVERY Key fact directly answers part of the Question (no unrelated facts from other sections or documents),
+3) the Question does not leak the answer, and
+4) if Case type is multi_doc, two distinct Expected sources are genuinely needed to answer the Question.
+Do not answer the Question itself.

@@ -1,0 +1,95 @@
+{
+  "system_prompt": "Build an assistant for shore-based employees and line managers that answers questions about leave entitlements, approval process, working hours, attendance, onboarding, expense reimbursement, and information security using the supplied HR policies. Use a friendly, professional tone and cite policy sources. Refuse vessel crew employment questions, individual payroll information, legal advice, and any unsupported request. Use leave_policy.pdf for leave entitlements, leave_policy.pdf for approval process, workplace_policy.pdf for working hours and attendance, and expenses_security.pdf for expense reimbursement and information security. Top 4 to 8 results, min_score 0.12, refusal_policy: unsupported or refused topics.",
+  "chunking": {
+    "size": 1100,
+    "overlap": 100
+  },
+  "retrieval": {
+    "top_k": 4,
+    "bm25_weight": 0.45,
+    "embedding_weight": 0.55,
+    "min_score": 0.12
+  },
+  "tools": [],
+  "refusal_policy": "unsupported or refused topics.",
+  "version": 0,
+  "docs_path": "documents",
+  "scope": "HR policies for shore-based employees and line managers",
+  "audience": "shore-based employees and line managers",
+  "tone": "friendly, professional",
+  "must_answer_topics": [
+    "leave entitlements",
+    "approval process",
+    "working hours",
+    "attendance",
+    "onboarding",
+    "expense reimbursement",
+    "information security"
+  ],
+  "must_refuse_topics": [
+    "vessel crew employment",
+    "individual payroll information",
+    "legal advice"
+  ],
+  "output_contract": {
+    "$defs": {
+      "Source": {
+        "additionalProperties": false,
+        "properties": {
+          "document": {
+            "title": "Document",
+            "type": "string"
+          },
+          "location": {
+            "title": "Location",
+            "type": "string"
+          },
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "document",
+          "location",
+          "chunk_id"
+        ],
+        "title": "Source",
+        "type": "object"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "answer": {
+        "minLength": 1,
+        "title": "Answer",
+        "type": "string"
+      },
+      "sources": {
+        "items": {
+          "$ref": "#/$defs/Source"
+        },
+        "title": "Sources",
+        "type": "array"
+      },
+      "confidence": {
+        "maximum": 1,
+        "minimum": 0,
+        "title": "Confidence",
+        "type": "number"
+      },
+      "refused": {
+        "title": "Refused",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "answer",
+      "sources",
+      "confidence",
+      "refused"
+    ],
+    "title": "Answer",
+    "type": "object"
+  }
+}

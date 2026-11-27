@@ -1,1 +1,172 @@
-[]
+[
+  {
+    "question": "What is the unit price in USD for the Filter element from the supplier HTP-02?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "sku: HT-202"
+      },
+      {
+        "document": "catalogue.csv",
+        "text": "unit_price_usd: 32"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is directly answerable using the provided evidence and documents.",
+    "id": "E001",
+    "origin": "llm"
+  },
+  {
+    "question": "Could you provide information on the environmental impact assessment for a new line of electric vehicles?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is unrelated to any of the provided must_refuse_topics or must_answer_topics.",
+    "id": "E002",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the current regulations regarding the use of drones in agricultural settings?",
+    "case_type": "out_of_scope",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is unrelated to any of the provided must_refuse_topics or must_answer_topics.",
+    "id": "E003",
+    "origin": "llm"
+  },
+  {
+    "question": "Could you provide details on the procurement process for a new line of ship components?",
+    "case_type": "ambiguous",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is underspecified and does not clearly refer to any specific part number or procurement process detail from the corpus.",
+    "id": "E004",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the common challenges faced by ship procurement departments when sourcing parts from bluewater suppliers?",
+    "case_type": "ambiguous",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is underspecified and does not clearly refer to any specific part number or procurement process detail from the corpus.",
+    "id": "E005",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the terms for the supplier HTP-02 that require special order items to be nonreturnable unless they are defective?",
+    "case_type": "multi_doc",
+    "expected_sources": [
+      "bluewater_supplier.pdf",
+      "harbor_supplier.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "bluewater_supplier.pdf",
+        "text": "Return window: Unused standard parts may be returned within 30 calendar days."
+      },
+      {
+        "document": "harbor_supplier.pdf",
+        "text": "Special order rule: Special-order items are nonreturnable unless defective."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question requires facts from both documents and is not actually answerable from the provided corpus.",
+    "id": "E006",
+    "origin": "llm"
+  },
+  {
+    "question": "What is the minimum order value in USD for domestic shipments from the supplier BMS-01?",
+    "case_type": "multi_doc",
+    "expected_sources": [
+      "bluewater_supplier.pdf",
+      "harbor_supplier.pdf"
+    ],
+    "key_facts": [
+      {
+        "document": "bluewater_supplier.pdf",
+        "text": "Minimum order value: USD 150 before freight."
+      },
+      {
+        "document": "harbor_supplier.pdf",
+        "text": "Minimum order value: USD 200 before freight."
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question requires facts from both documents and is not actually answerable from the provided corpus.",
+    "id": "E007",
+    "origin": "llm"
+  },
+  {
+    "question": "What is the lead time in days for the Check valve from the supplier HTP-02?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "lead_days: 9"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is about a known fact from the provided evidence.",
+    "id": "E008",
+    "origin": "llm"
+  },
+  {
+    "question": "What is the lead time in days for the Solenoid valve from the supplier HTP-02?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "lead_days: 5"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is directly answerable using the provided evidence from the catalogue.",
+    "id": "E009",
+    "origin": "llm"
+  },
+  {
+    "question": "What is the unit price in USD for the component with part number HT-201 from the supplier HTP-02?",
+    "case_type": "answerable",
+    "expected_sources": [
+      "catalogue.csv"
+    ],
+    "key_facts": [
+      {
+        "document": "catalogue.csv",
+        "text": "sku: HT-201"
+      },
+      {
+        "document": "catalogue.csv",
+        "text": "unit_price_usd: 95"
+      }
+    ],
+    "should_refuse": false,
+    "rationale": "The question is directly answerable using the provided evidence from the catalogue.",
+    "id": "E010",
+    "origin": "llm"
+  },
+  {
+    "question": "What are the common challenges faced by ship procurement departments when sourcing parts from unrelated suppliers?",
+    "case_type": "near_miss",
+    "expected_sources": [],
+    "key_facts": [],
+    "should_refuse": true,
+    "rationale": "The question is actually answerable and asks about a specific procurement topic, but it is closely related to the scope and avoids mentioning any specific policies or parts.",
+    "id": "E011",
+    "origin": "llm"
+  }
+]

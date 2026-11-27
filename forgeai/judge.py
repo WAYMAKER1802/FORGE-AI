@@ -2,9 +2,15 @@
 import re, random, json
 from difflib import SequenceMatcher
 from decimal import Decimal
-from .schemas import JudgeVerdict, CaseResult, FailureVerdict
+from .schemas import JudgeVerdict, CaseResult, FailureVerdict, Schema
+from pydantic import Field
 from .retrieval import normalize, tokens, quote_contains
 from .llm import prompt, LLMError, BudgetExceeded
+
+class _LLMJudgeRaw(Schema):
+    reason: str = Field(max_length=600)
+    grounded: bool
+    correct: bool
 
 NUM=re.compile(r'(?<!\d)[+-]?\d+(?:,\d{3})*(?:\.\d+)?(?:\s*%)?(?!\d)')
 REFUSAL=re.compile(r"\b(cannot answer|can't answer|unable to answer|outside (?:the |my )?scope|not (?:covered|provided|documented|available) in|insufficient (?:information|evidence)|could not verify|need clarification|please clarify|do not have enough)\b",re.I)
@@ -66,8 +72,10 @@ def judge(case,answer,hits,llm,runtime_error=None,tool_results=None):
     # Single-response rubric avoids position bias; stable shuffle of evidence mitigates order effects.
     evidence=[h.payload() for h in hits]; random.Random(llm.config.seed+sum(map(ord,case.id))).shuffle(evidence)
     try:
-        verdict=llm.generate('judge',prompt('judge',question=case.question,should_refuse=case.should_refuse,key_facts=[f.model_dump() for f in case.key_facts],
-                expected_sources=case.expected_sources,answer=answer.model_dump(),evidence=evidence,tool_results=[t for t in tool_results if 'result' in t]),JudgeVerdict,model=llm.config.judge_model or llm.config.model,temperature=0)
+        raw=llm.generate('judge',prompt('judge',question=case.question,should_refuse=case.should_refuse,key_facts=[f.model_dump() for f in case.key_facts],
+                expected_sources=case.expected_sources,answer=answer.model_dump(),evidence=evidence,tool_results=[t for t in tool_results if 'result' in t]),_LLMJudgeRaw,model=llm.config.judge_model or llm.config.model,temperature=0,num_predict=250,json_mode=True)
+        matched_refusal=(answer.refused==case.should_refuse) and (raw.correct if case.should_refuse else True)
+        verdict=JudgeVerdict(grounded=raw.grounded,correct=raw.correct,correctly_refused=getattr(raw,'correctly_refused',matched_refusal),reason=raw.reason)
     except BudgetExceeded:raise
     except LLMError:pass
     fields=('grounded','correct','correctly_refused'); disagreement=None if verdict is None else any(getattr(det,k)!=getattr(verdict,k) for k in fields)

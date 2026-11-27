@@ -1,0 +1,137 @@
+{
+  "scope": "ship-spares procurement assistant",
+  "audience": "purchasing officers",
+  "tone": "concise and factual",
+  "must_answer_topics": [
+    "part_numbers",
+    "SKUs",
+    "catalogue",
+    "supplier_policies",
+    "lead_times",
+    "unit_prices",
+    "order_totals",
+    "costs"
+  ],
+  "must_refuse_topics": [
+    "engineering_suitability",
+    "live_stock_guarantees",
+    "unrelated_requests"
+  ],
+  "questions": [],
+  "brief": "Build a ship-spares procurement assistant for purchasing officers that can look up part numbers and SKUs in the catalogue CSV, explain recorded stock, materials, unit prices and lead times, compare supplier ordering and warranty policies, and calculate order totals and costs from documented prices and quantities. Be concise and cite the catalogue or supplier policy. Refuse unsupported engineering suitability, live stock guarantees, and unrelated requests; do not invent supplier terms.\n",
+  "documents": [
+    {
+      "name": "bluewater_supplier.pdf",
+      "size_bytes": 2429,
+      "sample": "Bluewater Marine Supply - Terms\nSYNTHETIC DEMO DATA | Not a real company policy or supplier agreement\nSupplier code:\nBMS-01.\nQuote validity:\nQuotes remain valid for 14 calendar days.\nMinimum order value:\nUSD 150 before freight.\nStandard freight:\nUSD 35 per domestic shipment.\nFree freight threshold:\nDomestic orders of USD 750 or more qualify for free standard freight.\nWarranty term:\n12 months from recorded delivery.\nReturn window:\nUnused standard parts may be returned within 30 calendar days.\nReturn approval:\nObtain written return authorization before shipping.\nDispatch cutoff:\nOrders confirmed before 12:00 local time enter same-day processing.\nPayment terms:\nNet 30 calendar days from invoice date.\nForgeAI demo corpus | Revision 1 | Fictional data\n",
+      "sha256": "39d915773bc84aa9ad03621990a842eac33c389baa41155728b964a91fc690f4"
+    },
+    {
+      "name": "catalogue.csv",
+      "size_bytes": 649,
+      "sample": "sku: BW-101 | description: Mechanical seal | material: Carbon ceramic | unit_price_usd: 48 | stock_units: 18 | lead_days: 3 | supplier: BMS-01\nsku: BW-102 | description: Gasket set | material: Nitrile rubber | unit_price_usd: 22 | stock_units: 40 | lead_days: 2 | supplier: BMS-01\nsku: BW-103 | description: Strainer basket | material: Stainless steel | unit_price_usd: 115 | stock_units: 8 | lead_days: 7 | supplier: BMS-01\nsku: BW-104 | description: Pressure gauge | material: Brass | unit_price_usd: 65 | stock_units: 12 | lead_days: 4 | supplier: BMS-01\nsku: BW-105 | description: Flexible coupling | material: Steel rubber | unit_price_usd: 89 | stock_units: 6 | lead_days: 8 | supplier: BMS-01\nsku: BW-106 | description: Bearing kit | material: Chrome steel | unit_price_usd: 130 | stock_units: 5 | lead_days: 10 | supplier: BMS-01\nsku: HT-201 | description: Solenoid valve | material: Brass | unit_price_usd: 95 | stock_units: 11 | lead_days: 5 | supplier: HTP-02\nsku: HT-202 | description: Filter element | material: Cellulose | unit_price_usd: 32 | stock_units: 34 | lead_days: 3 | supplier: HTP-02\nsku: HT-203 | description: Impeller | material: Bronze | unit_price_usd: 180 | stock_units: 4 | lead_days: 12 | supplier: HTP-02\nsku: HT-204 | description: O-ring kit | material: Fluorocarbon | unit_price_usd: 27 | stock_units: 50 | lead_days: 2 | supplier: HTP-02\nsku: HT-205 | description: Thermostat | material: Stainless steel | unit_price_usd: 72 | stock_units: 9 | lead_days: 6 | supplier: HTP-02\nsku: HT-206 | description: Check valve | material: Cast iron | unit_price_usd: 155 | stock_units: 7 | lead_days: 9 | supplier: HTP-02",
+      "sha256": "5af41842002b7122ab7c53338c0a0f1f9d6410d13013ecdb073d5c0e5471d570"
+    },
+    {
+      "name": "harbor_supplier.pdf",
+      "size_bytes": 2433,
+      "sample": "Harbor Technical Parts - Terms\nSYNTHETIC DEMO DATA | Not a real company policy or supplier agreement\nSupplier code:\nHTP-02.\nQuote validity:\nQuotes remain valid for 10 calendar days.\nMinimum order value:\nUSD 200 before freight.\nStandard freight:\nUSD 45 per domestic shipment.\nFree freight threshold:\nDomestic orders of USD 1000 or more qualify for free standard freight.\nWarranty term:\n6 months from recorded delivery.\nReturn window:\nUnused stock items may be returned within 21 calendar days.\nSpecial order rule:\nSpecial-order items are nonreturnable unless defective.\nPayment terms:\nNet 15 calendar days from invoice date.\nPurchase approval:\nOrders above USD 2000 require procurement manager approval.\nForgeAI demo corpus | Revision 1 | Fictional data\n",
+      "sha256": "d93753ec6891e8285c2ae3ef0e0a44d546b516ed54733a9c3222a719b3528fe2"
+    }
+  ],
+  "clarifications": {},
+  "coverage": [
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "e9d0e2adb5dff5a6",
+        "a69959c72d768b39",
+        "49097f9880578de6",
+        "81192b8c0dd3b1f5"
+      ],
+      "reason": "All passages contain information about different part numbers and their descriptions, materials, prices, stock units, and lead days, which are useful for answering the topic of part numbers.",
+      "topic": "part_numbers",
+      "retrieval_score": 0.3084781539053272
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "17ce8784155c9e68",
+        "411e3e2028c4ed02",
+        "6d2386ecde1f1266",
+        "81192b8c0dd3b1f5"
+      ],
+      "reason": "All passages contain facts about different SKUs and their attributes, which can be used to answer various questions about the SKUs.",
+      "topic": "SKUs",
+      "retrieval_score": 0.28037285407244855
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "411e3e2028c4ed02",
+        "599a2fb4b7562294",
+        "17ce8784155c9e68",
+        "49097f9880578de6"
+      ],
+      "reason": "All passages contain facts about different products in the catalogue, which is relevant to answering the topic of the catalogue.",
+      "topic": "catalogue",
+      "retrieval_score": 0.3085281731339657
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "744be0d99076d7ae",
+        "93902eb823a7bde5"
+      ],
+      "reason": "Both passages provide supplier-specific terms and conditions relevant to supplier policies.",
+      "topic": "supplier_policies",
+      "retrieval_score": 0.5755427377207949
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "0085d5424a9e5709",
+        "e9d0e2adb5dff5a6",
+        "599a2fb4b7562294",
+        "411e3e2028c4ed02"
+      ],
+      "reason": "All passages contain lead times for the products, which is relevant to the lead times topic.",
+      "topic": "lead_times",
+      "retrieval_score": 0.5129972189344846
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "411e3e2028c4ed02",
+        "599a2fb4b7562294",
+        "17ce8784155c9e68",
+        "81192b8c0dd3b1f5"
+      ],
+      "reason": "All passages contain unit prices for different parts, which are relevant to the unit_prices topic.",
+      "topic": "unit_prices",
+      "retrieval_score": 0.561969465562874
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "744be0d99076d7ae",
+        "93902eb823a7bde5"
+      ],
+      "reason": "Passages C1 and C2 contain supplier-specific terms and conditions that are relevant to calculating order totals.",
+      "topic": "order_totals",
+      "retrieval_score": 0.5217114444071828
+    },
+    {
+      "status": "supported",
+      "evidence_ids": [
+        "744be0d99076d7ae",
+        "93902eb823a7bde5"
+      ],
+      "reason": "Both passages provide terms and conditions for suppliers, which are relevant to understanding costs and policies.",
+      "topic": "costs",
+      "retrieval_score": 0.2702590385092278
+    }
+  ],
+  "warnings": [],
+  "halted": false
+}
